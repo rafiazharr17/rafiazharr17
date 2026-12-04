@@ -1697,3 +1697,243 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb { background: var(--bg3); }
   .nav-right { gap: 0.4rem; }
   .theme-toggle { padding: 6px 8px; }
 }
+
+/* ============================================================
+   FEATURED PROJECT, SLIDER & POLISH
+   ============================================================ */
+.section-title,
+.proj-title {
+  text-wrap: balance;
+}
+
+.stat-num,
+.proj-year {
+  font-variant-numeric: tabular-nums;
+}
+
+.filter-btn:active,
+.btn-demo:active,
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.proj-top-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.proj-featured-badge {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--green);
+  background: var(--green-light);
+  border: 1px solid rgba(22, 163, 74, 0.2);
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+
+html[data-theme="dark"] .proj-featured-badge {
+  color: var(--green);
+  background: var(--green-light);
+  border-color: rgba(99, 211, 154, 0.25);
+}
+
+@media (min-width: 900px) {
+  .proj-card--featured {
+    grid-column: span 2;
+  }
+
+  .proj-card--featured .proj-img-wrap {
+    aspect-ratio: 21 / 9;
+  }
+}
+
+/* ─── MEETSPACE IMAGE SLIDER ─── */
+.proj-slider {
+  display: block;
+  touch-action: pan-y;
+}
+
+.proj-slider-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.proj-slider-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.proj-slider-slide .proj-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.proj-slider-counter {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 3px 9px;
+  border-radius: 100px;
+  pointer-events: none;
+}
+
+.proj-slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(15, 23, 42, 0.68);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.15s ease,
+    opacity 0.2s ease;
+}
+
+.proj-slider-btn:hover {
+  background: rgba(15, 23, 42, 0.9);
+}
+
+.proj-slider-btn:active {
+  transform: translateY(-50%) scale(0.94);
+}
+
+.proj-slider-prev {
+  left: 10px;
+}
+
+.proj-slider-next {
+  right: 10px;
+}
+
+.proj-slider-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: 100px;
+  background: rgba(15, 23, 42, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.proj-slider-dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: none;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition:
+    width 0.25s ease,
+    background 0.2s ease;
+}
+
+.proj-slider-dot.active {
+  width: 18px;
+  background: #fff;
+}
+
+/* ─── LIGHTBOX SLIDER NAVIGATION ─── */
+.cert-modal .hidden {
+  display: none !important;
+}
+
+.cert-modal-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1002;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(15, 23, 42, 0.65);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.15s ease;
+}
+
+.cert-modal-nav:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.cert-modal-nav:active {
+  transform: translateY(-50%) scale(0.94);
+}
+
+.cert-modal-nav--prev {
+  left: 1.5rem;
+}
+
+.cert-modal-nav--next {
+  right: 1.5rem;
+}
+
+.cert-modal-counter {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1002;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 5px 12px;
+  border-radius: 100px;
+}
+
+@media (max-width: 768px) {
+  .cert-modal-nav {
+    width: 38px;
+    height: 38px;
+  }
+
+  .cert-modal-nav--prev {
+    left: 0.75rem;
+  }
+
+  .cert-modal-nav--next {
+    right: 0.75rem;
+  }
+}

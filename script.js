@@ -39,6 +39,21 @@ const i18nData = {
     link_github_be: "GitHub Backend →",
     link_github_fe: "GitHub Frontend →",
     fallback_hint: "Screenshot Segera Hadir",
+    badge_latest: "Terbaru",
+    meetspace_fallback_title:
+      "MeetSpace – Meeting Room Booking &amp; Pantry System",
+    meetspace_fallback_hint: "Sistem booking ruang meeting &amp; pantry",
+    meetspace_title: "MeetSpace – Meeting Room Booking &amp; Pantry System",
+    proj_sub_meetspace:
+      "Booking Ruang Meeting Multi-Plant, Tablet Display &amp; Preview 3D",
+    proj_desc_meetspace:
+      "Sistem pemesanan ruang meeting dan pantry multi-plant untuk PT. Inoac Polytechno Indonesia: jadwal berulang, tampilan tablet di depan ruangan, notifikasi OB real-time via SSE, preview ruangan 3D dengan Three.js, serta dukungan dwibahasa ID/JP.",
+    hrd_comp_fallback_title: "HRD Competency &amp; Training Portal",
+    hrd_comp_fallback_hint: "Portal kompetensi &amp; pelatihan HRD",
+    hrd_comp_title: "HRD Competency &amp; Training Portal",
+    proj_sub_hrd_comp: "Portal Penilaian Kompetensi &amp; Pelatihan Karyawan",
+    proj_desc_hrd_comp:
+      "Portal penilaian kompetensi dan pelatihan HRD untuk PT. Inoac Polytechno Indonesia: pelacakan kompetensi karyawan, penilaian multi-peran, impor/ekspor Excel dengan PhpSpreadsheet, notifikasi email, serta pelaporan terstruktur.",
     mis_asset_fallback_title: "Management Information System (MIS) Aset",
     mis_asset_fallback_hint: "Sistem manajemen aset",
     mis_asset_title: "Management Information System (MIS) Aset",
@@ -82,6 +97,10 @@ const i18nData = {
       "Mengembangkan <strong>Job Setup Verification</strong> untuk mendigitalisasi verifikasi Form F-PR10-HR09 pada mesin HR7, mencakup validasi parameter Shift 1 dan Shift 2, observasi suhu dan Release Agent, serta approval berurutan dengan tanda tangan digital menggunakan PHP dan MySQL.",
     exp_point_1_3:
       "Mengembangkan <strong>Management Information System (MIS) Aset</strong> untuk mengelola inventaris aset TI, dashboard, pencarian aset, audit trail, QR code, dan pencetakan memo aset menggunakan Python, Django, PostgreSQL, Docker, dan Nginx.",
+    exp_point_1_4:
+      "Mengembangkan <strong>MeetSpace – Meeting Room Booking &amp; Pantry System</strong> multi-plant dengan jadwal berulang, tampilan tablet ruangan, notifikasi OB real-time (SSE), preview ruangan 3D menggunakan Three.js, dan dukungan dwibahasa ID/JP.",
+    exp_point_1_5:
+      "Mengembangkan <strong>HRD Competency &amp; Training Portal</strong> untuk pelacakan kompetensi karyawan, penilaian multi-peran, impor/ekspor Excel dengan PhpSpreadsheet, serta notifikasi email menggunakan PHPMailer.",
     exp_role_freelance: "Freelance",
     exp_period_freelance: "2026 – Sekarang",
     exp_point_freelance_1:
@@ -140,6 +159,21 @@ const i18nData = {
     link_github_be: "GitHub Backend →",
     link_github_fe: "GitHub Frontend →",
     fallback_hint: "Screenshot Coming Soon",
+    badge_latest: "Latest",
+    meetspace_fallback_title:
+      "MeetSpace – Meeting Room Booking &amp; Pantry System",
+    meetspace_fallback_hint: "Meeting room booking &amp; pantry system",
+    meetspace_title: "MeetSpace – Meeting Room Booking &amp; Pantry System",
+    proj_sub_meetspace:
+      "Multi-Plant Room Booking, Tablet Display &amp; 3D Preview",
+    proj_desc_meetspace:
+      "Multi-plant meeting room booking and pantry ordering system for PT. Inoac Polytechno Indonesia: recurring schedules, tablet room displays, real-time OB notifications via SSE, 3D room preview with Three.js, and ID/JP bilingual support.",
+    hrd_comp_fallback_title: "HRD Competency &amp; Training Portal",
+    hrd_comp_fallback_hint: "HRD competency &amp; training portal",
+    hrd_comp_title: "HRD Competency &amp; Training Portal",
+    proj_sub_hrd_comp: "Employee Competency &amp; Training Assessment Portal",
+    proj_desc_hrd_comp:
+      "HRD competency and training assessment portal for PT. Inoac Polytechno Indonesia: employee competency tracking, multi-role assessments, Excel import/export with PhpSpreadsheet, email notifications, and structured reporting.",
     mis_asset_fallback_title: "Management Information System (MIS) Aset",
     mis_asset_fallback_hint: "Asset management system",
     mis_asset_title: "Management Information System (MIS) Aset",
@@ -183,6 +217,10 @@ const i18nData = {
       "Developed <strong>Job Setup Verification</strong> to digitize Form F-PR10-HR09 verification for the HR7 machine, covering Shift 1 and Shift 2 parameter validation, temperature and Release Agent observations, and sequential approval with digital signatures using PHP and MySQL.",
     exp_point_1_3:
       "Developed <strong>Management Information System (MIS) Aset</strong> to manage IT asset inventory, dashboards, asset search, audit trails, QR codes, and asset memo printing using Python, Django, PostgreSQL, Docker, and Nginx.",
+    exp_point_1_4:
+      "Developed <strong>MeetSpace – Meeting Room Booking &amp; Pantry System</strong> for multi-plant operations with recurring schedules, tablet room displays, real-time OB notifications (SSE), 3D room previews via Three.js, and ID/JP language support.",
+    exp_point_1_5:
+      "Developed <strong>HRD Competency &amp; Training Portal</strong> for employee competency tracking, multi-role assessments, Excel import/export with PhpSpreadsheet, and automated email notifications using PHPMailer.",
     exp_role_freelance: "Freelance",
     exp_period_freelance: "2026 – Present",
     exp_point_freelance_1:
@@ -372,23 +410,102 @@ document.querySelectorAll(".filter-btn").forEach((btn) => {
   });
 });
 
+// ─── PROJECT IMAGE SLIDER ────────────────────────────────────
+document.querySelectorAll("[data-slider]").forEach((slider) => {
+  const track = slider.querySelector(".proj-slider-track");
+  const slides = Array.from(slider.querySelectorAll(".proj-slider-slide"));
+  const prevBtn = slider.querySelector(".proj-slider-prev");
+  const nextBtn = slider.querySelector(".proj-slider-next");
+  const dots = Array.from(slider.querySelectorAll(".proj-slider-dot"));
+  const counter = slider.querySelector(".proj-slider-counter");
+  if (!track || slides.length <= 1) return;
+
+  let activeIndex = 0;
+
+  function goToSlide(index) {
+    activeIndex = (index + slides.length) % slides.length;
+    track.style.transform = `translateX(-${activeIndex * 100}%)`;
+    dots.forEach((dot, i) => {
+      const isCurrent = i === activeIndex;
+      dot.classList.toggle("active", isCurrent);
+      dot.setAttribute("aria-selected", String(isCurrent));
+    });
+    if (counter) {
+      counter.textContent = `${activeIndex + 1} / ${slides.length}`;
+    }
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      goToSlide(activeIndex - 1);
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      goToSlide(activeIndex + 1);
+    });
+  }
+
+  dots.forEach((dot) => {
+    dot.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const targetIndex = Number(dot.dataset.slide);
+      if (!Number.isNaN(targetIndex)) goToSlide(targetIndex);
+    });
+  });
+
+  // Touch swipe support
+  let touchStartX = 0;
+  slider.addEventListener(
+    "touchstart",
+    (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+    },
+    { passive: true },
+  );
+  slider.addEventListener(
+    "touchend",
+    (e) => {
+      const deltaX = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(deltaX) > 40) {
+        goToSlide(deltaX < 0 ? activeIndex + 1 : activeIndex - 1);
+      }
+    },
+    { passive: true },
+  );
+
+  // Keyboard navigation when slider container is focused
+  slider.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      goToSlide(activeIndex - 1);
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      goToSlide(activeIndex + 1);
+    }
+  });
+});
+
 // ─── CERTIFICATE LIGHTBOX ────────────────────────────────────
 const certModal = document.getElementById("cert-modal");
 const certModalImg = document.getElementById("cert-modal-img");
 const certModalClose = document.getElementById("cert-modal-close");
+const certModalPrev = document.getElementById("cert-modal-prev");
+const certModalNext = document.getElementById("cert-modal-next");
+const certModalCounter = document.getElementById("cert-modal-counter");
 
-function openCertModal(src, alt) {
+let modalGallery = [];
+let modalIndex = 0;
+
+function loadModalImage(src, alt) {
   if (!src || !certModal || !certModalImg) return;
-
-  // Open modal and show loading indicator
-  certModal.classList.add("open");
   certModal.classList.add("loading");
-  document.body.style.overflow = "hidden";
-
   certModalImg.alt = alt || "Sertifikat penuh";
   certModalImg.style.opacity = "0";
 
-  // Preload image to avoid empty/blank modal
   const tempImg = new Image();
   tempImg.onload = () => {
     certModalImg.src = src;
@@ -403,11 +520,46 @@ function openCertModal(src, alt) {
   tempImg.src = src;
 }
 
+function updateModalGalleryControls() {
+  const hasGallery = modalGallery.length > 1;
+  if (certModalPrev) certModalPrev.classList.toggle("hidden", !hasGallery);
+  if (certModalNext) certModalNext.classList.toggle("hidden", !hasGallery);
+  if (certModalCounter) {
+    certModalCounter.classList.toggle("hidden", !hasGallery);
+    if (hasGallery) {
+      certModalCounter.textContent = `${modalIndex + 1} / ${modalGallery.length}`;
+    }
+  }
+}
+
+function stepModalGallery(delta) {
+  if (modalGallery.length <= 1) return;
+  modalIndex = (modalIndex + delta + modalGallery.length) % modalGallery.length;
+  const item = modalGallery[modalIndex];
+  updateModalGalleryControls();
+  loadModalImage(item.src, item.alt);
+}
+
+function openCertModal(src, alt, gallery = [], startIndex = 0) {
+  if (!src || !certModal || !certModalImg) return;
+
+  modalGallery = Array.isArray(gallery) && gallery.length > 1 ? gallery : [];
+  modalIndex = modalGallery.length > 1 ? startIndex : 0;
+  updateModalGalleryControls();
+
+  certModal.classList.add("open");
+  document.body.style.overflow = "hidden";
+  loadModalImage(src, alt);
+}
+
 function closeCertModal() {
   if (!certModal) return;
   certModal.classList.remove("open");
   certModal.classList.remove("loading");
   document.body.style.overflow = "";
+  modalGallery = [];
+  modalIndex = 0;
+  updateModalGalleryControls();
 }
 
 // Make all website photos clickable.
@@ -415,7 +567,21 @@ document.querySelectorAll(".cert-clickable, .hero-photo, .proj-img").forEach((im
   img.tabIndex = 0;
   img.setAttribute("role", "button");
   img.setAttribute("aria-label", `Buka foto penuh: ${img.alt || "foto"}`);
-  const open = () => openCertModal(img.dataset.full || img.currentSrc || img.src, img.alt);
+  const open = () => {
+    const src = img.dataset.full || img.currentSrc || img.src;
+    const slider = img.closest("[data-slider]");
+    if (slider) {
+      const sliderImgs = Array.from(slider.querySelectorAll(".proj-img"));
+      const gallery = sliderImgs.map((sImg) => ({
+        src: sImg.dataset.full || sImg.currentSrc || sImg.src,
+        alt: sImg.alt,
+      }));
+      const startIndex = Math.max(0, sliderImgs.indexOf(img));
+      openCertModal(src, img.alt, gallery, startIndex);
+      return;
+    }
+    openCertModal(src, img.alt);
+  };
   img.addEventListener("click", open);
   img.addEventListener("keydown", (event) => {
     if (event.key === "Enter" || event.key === " ") {
@@ -426,6 +592,8 @@ document.querySelectorAll(".cert-clickable, .hero-photo, .proj-img").forEach((im
 });
 
 if (certModalClose) certModalClose.addEventListener("click", closeCertModal);
+if (certModalPrev) certModalPrev.addEventListener("click", () => stepModalGallery(-1));
+if (certModalNext) certModalNext.addEventListener("click", () => stepModalGallery(1));
 
 if (certModal) {
   certModal.addEventListener("click", (e) => {
@@ -434,8 +602,13 @@ if (certModal) {
 }
 
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && certModal && certModal.classList.contains("open")) {
+  if (!certModal || !certModal.classList.contains("open")) return;
+  if (e.key === "Escape") {
     closeCertModal();
+  } else if (e.key === "ArrowLeft") {
+    stepModalGallery(-1);
+  } else if (e.key === "ArrowRight") {
+    stepModalGallery(1);
   }
 });
 

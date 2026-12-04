@@ -206,7 +206,7 @@
               <div class="stat-label">GPA / 4.00</div>
             </div>
             <div class="stat-card">
-              <div class="stat-num">7+</div>
+              <div class="stat-num">11+</div>
               <div class="stat-label">Projects</div>
             </div>
             <div class="stat-card">
@@ -264,6 +264,7 @@
                 <span class="skill-chip">Vite</span>
                 <span class="skill-chip">Recharts</span>
                 <span class="skill-chip">Framer Motion</span>
+                <span class="skill-chip">Three.js</span>
                 <span class="skill-chip">PHP</span>
                 <span class="skill-chip">Laravel</span>
                 <span class="skill-chip">Python</span>
@@ -275,6 +276,9 @@
                 <span class="skill-chip">PostgreSQL</span>
                 <span class="skill-chip">REST API</span>
                 <span class="skill-chip">WebSocket</span>
+                <span class="skill-chip">SSE</span>
+                <span class="skill-chip">PhpSpreadsheet</span>
+                <span class="skill-chip">PHPMailer</span>
                 <span class="skill-chip">Git / GitHub</span>
                 <span class="skill-chip">Docker</span>
                 <span class="skill-chip">Docker Compose</span>
@@ -362,7 +366,171 @@
         </div>
 
         <div class="projects-grid">
-          <!-- Proyek 1: Management Information System (MIS) Aset (Full Stack) -->
+          <!-- Proyek 1: MeetSpace – Meeting Room Booking & Pantry System (Full Stack, Featured) -->
+          <div class="proj-card proj-card--featured reveal" data-type="fullstack">
+            <div class="proj-img-wrap proj-slider" data-slider tabindex="0" aria-roledescription="carousel" aria-label="Galeri preview MeetSpace">
+              <div class="proj-slider-track">
+                <div class="proj-slider-slide">
+                  <img
+                    src="images/projects/booking-1.jpeg"
+                    alt="Screenshot MeetSpace — Jadwal &amp; Booking Ruang Meeting"
+                    class="proj-img"
+                    loading="lazy"
+                    onerror="
+                      this.classList.add('img-hidden');
+                      this.nextElementSibling.classList.remove('fallback-hidden');
+                    "
+                    onload="
+                      this.classList.remove('img-hidden');
+                      this.nextElementSibling.classList.add('fallback-hidden');
+                    "
+                  />
+                  <div class="proj-img-fallback fallback-hidden">
+                    <div class="fallback-badge">Project Preview 1/2</div>
+                    <div class="fallback-title" data-i18n="meetspace_fallback_title">
+                      MeetSpace – Meeting Room Booking &amp; Pantry System
+                    </div>
+                    <div class="fallback-hint" data-i18n="meetspace_fallback_hint">
+                      Sistem booking ruang meeting &amp; pantry
+                    </div>
+                  </div>
+                </div>
+                <div class="proj-slider-slide">
+                  <img
+                    src="images/projects/booking-2.jpeg"
+                    alt="Screenshot MeetSpace — Tampilan Tablet &amp; Preview 3D Ruangan"
+                    class="proj-img"
+                    loading="lazy"
+                    onerror="
+                      this.classList.add('img-hidden');
+                      this.nextElementSibling.classList.remove('fallback-hidden');
+                    "
+                    onload="
+                      this.classList.remove('img-hidden');
+                      this.nextElementSibling.classList.add('fallback-hidden');
+                    "
+                  />
+                  <div class="proj-img-fallback fallback-hidden">
+                    <div class="fallback-badge">Project Preview 2/2</div>
+                    <div class="fallback-title" data-i18n="meetspace_fallback_title">
+                      MeetSpace – Meeting Room Booking &amp; Pantry System
+                    </div>
+                    <div class="fallback-hint" data-i18n="meetspace_fallback_hint">
+                      Sistem booking ruang meeting &amp; pantry
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <span class="proj-slider-counter" aria-live="polite">1 / 2</span>
+              <button
+                type="button"
+                class="proj-slider-btn proj-slider-prev"
+                aria-label="Gambar sebelumnya"
+              >
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="proj-slider-btn proj-slider-next"
+                aria-label="Gambar berikutnya"
+              >
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+              <div class="proj-slider-dots" role="tablist" aria-label="Pilih gambar MeetSpace">
+                <button type="button" class="proj-slider-dot active" data-slide="0" aria-label="Gambar 1" aria-selected="true"></button>
+                <button type="button" class="proj-slider-dot" data-slide="1" aria-label="Gambar 2" aria-selected="false"></button>
+              </div>
+            </div>
+            <div class="proj-top">
+              <div class="proj-top-badges">
+                <span class="proj-type-badge">Full Stack</span>
+                <span class="proj-featured-badge" data-i18n="badge_latest">Terbaru</span>
+              </div>
+              <div class="proj-year">Nov – Dec 2026</div>
+            </div>
+            <div class="proj-title" data-i18n="meetspace_title">
+              MeetSpace – Meeting Room Booking &amp; Pantry System
+            </div>
+            <div class="proj-subtitle" data-i18n="proj_sub_meetspace">
+              Multi-Plant Room Booking, Tablet Display &amp; 3D Preview
+            </div>
+            <p class="proj-desc" data-i18n="proj_desc_meetspace">
+              Sistem pemesanan ruang meeting dan pantry multi-plant untuk PT.
+              Inoac Polytechno Indonesia: jadwal berulang, tampilan tablet di
+              depan ruangan, notifikasi OB real-time via SSE, preview ruangan
+              3D dengan Three.js, serta dukungan dwibahasa ID/JP.
+            </p>
+            <div class="proj-stack">
+              <span class="stack-tag">PHP Native</span>
+              <span class="stack-tag">MySQL</span>
+              <span class="stack-tag">HTML</span>
+              <span class="stack-tag">CSS3</span>
+              <span class="stack-tag">JavaScript</span>
+              <span class="stack-tag">Three.js</span>
+              <span class="stack-tag">Flatpickr</span>
+              <span class="stack-tag">SSE</span>
+            </div>
+          </div>
+
+          <!-- Proyek 2: HRD Competency & Training Portal (Full Stack) -->
+          <div class="proj-card reveal" data-type="fullstack">
+            <div class="proj-img-wrap">
+              <img
+                src="images/projects/competency.jpeg"
+                alt="Screenshot HRD Competency &amp; Training Portal"
+                class="proj-img"
+                loading="lazy"
+                onerror="
+                  this.classList.add('img-hidden');
+                  this.nextElementSibling.classList.remove('fallback-hidden');
+                "
+                onload="
+                  this.classList.remove('img-hidden');
+                  this.nextElementSibling.classList.add('fallback-hidden');
+                "
+              />
+              <div class="proj-img-fallback fallback-hidden">
+                <div class="fallback-badge">Project Preview</div>
+                <div class="fallback-title" data-i18n="hrd_comp_fallback_title">
+                  HRD Competency &amp; Training Portal
+                </div>
+                <div class="fallback-hint" data-i18n="hrd_comp_fallback_hint">
+                  Portal kompetensi &amp; pelatihan HRD
+                </div>
+              </div>
+            </div>
+            <div class="proj-top">
+              <div class="proj-type-badge">Full Stack</div>
+              <div class="proj-year">Nov – Dec 2026</div>
+            </div>
+            <div class="proj-title" data-i18n="hrd_comp_title">
+              HRD Competency &amp; Training Portal
+            </div>
+            <div class="proj-subtitle" data-i18n="proj_sub_hrd_comp">
+              Employee Competency &amp; Training Assessment Portal
+            </div>
+            <p class="proj-desc" data-i18n="proj_desc_hrd_comp">
+              Portal penilaian kompetensi dan pelatihan HRD untuk PT. Inoac
+              Polytechno Indonesia: pelacakan kompetensi karyawan, penilaian
+              multi-peran, impor/ekspor Excel dengan PhpSpreadsheet, notifikasi
+              email, serta pelaporan terstruktur.
+            </p>
+            <div class="proj-stack">
+              <span class="stack-tag">PHP Native</span>
+              <span class="stack-tag">MySQL</span>
+              <span class="stack-tag">HTML</span>
+              <span class="stack-tag">CSS3</span>
+              <span class="stack-tag">JavaScript</span>
+              <span class="stack-tag">PhpSpreadsheet</span>
+              <span class="stack-tag">PHPMailer</span>
+            </div>
+          </div>
+
+          <!-- Proyek 3: Management Information System (MIS) Aset (Full Stack) -->
           <div class="proj-card reveal" data-type="fullstack">
             <div class="proj-img-wrap">
               <img
@@ -977,6 +1145,16 @@
       <button class="cert-modal-close" id="cert-modal-close" aria-label="Tutup">
         &times;
       </button>
+      <button
+        type="button"
+        class="cert-modal-nav cert-modal-nav--prev hidden"
+        id="cert-modal-prev"
+        aria-label="Gambar sebelumnya"
+      >
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
       <div class="cert-loader" id="cert-loader"></div>
       <img
         src=""
@@ -984,6 +1162,17 @@
         class="cert-modal-img"
         id="cert-modal-img"
       />
+      <button
+        type="button"
+        class="cert-modal-nav cert-modal-nav--next hidden"
+        id="cert-modal-next"
+        aria-label="Gambar berikutnya"
+      >
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+      <div class="cert-modal-counter hidden" id="cert-modal-counter"></div>
     </div>
 
     <section id="experience">
@@ -1029,6 +1218,18 @@
                 untuk mengelola inventaris aset TI, dashboard, pencarian aset,
                 audit trail, QR code, dan pencetakan memo aset menggunakan
                 Python, Django, PostgreSQL, Docker, dan Nginx.
+              </li>
+              <li data-i18n="exp_point_1_4">
+                Mengembangkan <strong>MeetSpace – Meeting Room Booking &amp; Pantry System</strong>
+                multi-plant dengan jadwal berulang, tampilan tablet ruangan,
+                notifikasi OB real-time (SSE), preview ruangan 3D menggunakan
+                Three.js, dan dukungan dwibahasa ID/JP.
+              </li>
+              <li data-i18n="exp_point_1_5">
+                Mengembangkan <strong>HRD Competency &amp; Training Portal</strong>
+                untuk pelacakan kompetensi karyawan, penilaian multi-peran,
+                impor/ekspor Excel dengan PhpSpreadsheet, serta notifikasi email
+                menggunakan PHPMailer.
               </li>
             </ul>
           </div>
