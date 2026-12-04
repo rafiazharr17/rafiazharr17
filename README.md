@@ -62,6 +62,7 @@
 
 | Project | Description | Stack | Links |
 | ------- | ----------- | ----- | ----- |
+| 📋 **HRD Competency & Training Portal** _(Nov – Dec 2026)_ | HRD competency and training assessment portal for PT. Inoac Polytechno Indonesia: employee competency tracking, multi-role assessments, Excel import/export, and reporting. | PHP Native · MySQL · HTML · CSS3 · JavaScript · PhpSpreadsheet · PHPMailer | – |
 | 🖥️ **MIS Aset** _(Sep - Oct 2026)_ | Django web app for managing IT asset inventory: dashboard summaries, multi-attribute search, QR code labels, audit trail, and change history. | Python · Django 5.2 · DRF · PostgreSQL · Tailwind CSS · Docker · Nginx | – |
 | ✅ **Job Setup Verification** _(Oct 2026)_ | Digitizes Job Setup Verification for the HR7 machine, with parameter validation, digital signatures, and sequential approval workflow. | PHP Native · MySQL · HTML · CSS3 · JavaScript · jQuery 3.7.1 · Bootstrap | – |
 | 📊 **Stock Monitoring & Delivery Control** _(Aug - Sep 2026)_ | Real-time factory control platform for PT. Inoac Polytechno Indonesia: delivery, production, and inventory dashboards plus shop-floor TV displays. | React 19 · Vite · TypeScript · Tailwind CSS · Recharts · Laravel REST API | – |
