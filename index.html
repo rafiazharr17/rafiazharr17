@@ -218,20 +218,8 @@
 
         <div class="hero-photo-wrap">
           <picture>
-            <source
-              media="(max-width: 600px)"
-              srcset="photo-mobile.webp"
-              type="image/webp"
-            />
-            <img
-              src="photo-desktop.webp"
-              alt="Foto Rafi Alif Azhar"
-              class="hero-photo"
-              width="260"
-              height="390"
-              decoding="async"
-              fetchpriority="high"
-            />
+            <source media="(max-width: 600px)" srcset="photo-mobile.webp" type="image/webp" />
+            <img src="photo-desktop.webp" alt="Foto Rafi Alif Azhar" class="hero-photo" width="260" height="390" decoding="async" fetchpriority="high" />
           </picture>
           <div class="hero-photo-badge">
             <span class="available-dot" style="width: 6px; height: 6px"></span>
@@ -379,17 +367,8 @@
 
         <div class="projects-grid">
           <!-- Proyek 1: MeetSpace – Meeting Room Booking & Pantry System (Full Stack, Featured) -->
-          <div
-            class="proj-card proj-card--featured reveal"
-            data-type="fullstack"
-          >
-            <div
-              class="proj-img-wrap proj-slider"
-              data-slider
-              tabindex="0"
-              aria-roledescription="carousel"
-              aria-label="Galeri preview MeetSpace"
-            >
+          <div class="proj-card proj-card--featured reveal" data-type="fullstack">
+            <div class="proj-img-wrap proj-slider" data-slider tabindex="0" aria-roledescription="carousel" aria-label="Galeri preview MeetSpace">
               <div class="proj-slider-track">
                 <div class="proj-slider-slide">
                   <img
@@ -399,9 +378,7 @@
                     loading="lazy"
                     onerror="
                       this.classList.add('img-hidden');
-                      this.nextElementSibling.classList.remove(
-                        'fallback-hidden',
-                      );
+                      this.nextElementSibling.classList.remove('fallback-hidden');
                     "
                     onload="
                       this.classList.remove('img-hidden');
@@ -410,16 +387,10 @@
                   />
                   <div class="proj-img-fallback fallback-hidden">
                     <div class="fallback-badge">Project Preview 1/2</div>
-                    <div
-                      class="fallback-title"
-                      data-i18n="meetspace_fallback_title"
-                    >
+                    <div class="fallback-title" data-i18n="meetspace_fallback_title">
                       MeetSpace – Meeting Room Booking &amp; Pantry System
                     </div>
-                    <div
-                      class="fallback-hint"
-                      data-i18n="meetspace_fallback_hint"
-                    >
+                    <div class="fallback-hint" data-i18n="meetspace_fallback_hint">
                       Sistem booking ruang meeting &amp; pantry
                     </div>
                   </div>
@@ -432,9 +403,7 @@
                     loading="lazy"
                     onerror="
                       this.classList.add('img-hidden');
-                      this.nextElementSibling.classList.remove(
-                        'fallback-hidden',
-                      );
+                      this.nextElementSibling.classList.remove('fallback-hidden');
                     "
                     onload="
                       this.classList.remove('img-hidden');
@@ -443,16 +412,10 @@
                   />
                   <div class="proj-img-fallback fallback-hidden">
                     <div class="fallback-badge">Project Preview 2/2</div>
-                    <div
-                      class="fallback-title"
-                      data-i18n="meetspace_fallback_title"
-                    >
+                    <div class="fallback-title" data-i18n="meetspace_fallback_title">
                       MeetSpace – Meeting Room Booking &amp; Pantry System
                     </div>
-                    <div
-                      class="fallback-hint"
-                      data-i18n="meetspace_fallback_hint"
-                    >
+                    <div class="fallback-hint" data-i18n="meetspace_fallback_hint">
                       Sistem booking ruang meeting &amp; pantry
                     </div>
                   </div>
@@ -464,17 +427,7 @@
                 class="proj-slider-btn proj-slider-prev"
                 aria-label="Gambar sebelumnya"
               >
-                <svg
-                  viewBox="0 0 24 24"
-                  width="16"
-                  height="16"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="15 18 9 12 15 6"></polyline>
                 </svg>
               </button>
@@ -483,47 +436,19 @@
                 class="proj-slider-btn proj-slider-next"
                 aria-label="Gambar berikutnya"
               >
-                <svg
-                  viewBox="0 0 24 24"
-                  width="16"
-                  height="16"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="9 18 15 12 9 6"></polyline>
                 </svg>
               </button>
-              <div
-                class="proj-slider-dots"
-                role="tablist"
-                aria-label="Pilih gambar MeetSpace"
-              >
-                <button
-                  type="button"
-                  class="proj-slider-dot active"
-                  data-slide="0"
-                  aria-label="Gambar 1"
-                  aria-selected="true"
-                ></button>
-                <button
-                  type="button"
-                  class="proj-slider-dot"
-                  data-slide="1"
-                  aria-label="Gambar 2"
-                  aria-selected="false"
-                ></button>
+              <div class="proj-slider-dots" role="tablist" aria-label="Pilih gambar MeetSpace">
+                <button type="button" class="proj-slider-dot active" data-slide="0" aria-label="Gambar 1" aria-selected="true"></button>
+                <button type="button" class="proj-slider-dot" data-slide="1" aria-label="Gambar 2" aria-selected="false"></button>
               </div>
             </div>
             <div class="proj-top">
               <div class="proj-top-badges">
                 <span class="proj-type-badge">Full Stack</span>
-                <span class="proj-featured-badge" data-i18n="badge_latest"
-                  >Terbaru</span
-                >
+                <span class="proj-featured-badge" data-i18n="badge_latest">Terbaru</span>
               </div>
               <div class="proj-year">Nov – Dec 2026</div>
             </div>
@@ -536,8 +461,8 @@
             <p class="proj-desc" data-i18n="proj_desc_meetspace">
               Sistem pemesanan ruang meeting dan pantry multi-plant untuk PT.
               Inoac Polytechno Indonesia: jadwal berulang, tampilan tablet di
-              depan ruangan, notifikasi OB real-time via SSE, preview ruangan 3D
-              dengan Three.js, serta dukungan dwibahasa ID/JP.
+              depan ruangan, notifikasi OB real-time via SSE, preview ruangan
+              3D dengan Three.js, serta dukungan dwibahasa ID/JP.
             </p>
             <div class="proj-stack">
               <span class="stack-tag">PHP Native</span>
@@ -624,10 +549,7 @@
               />
               <div class="proj-img-fallback fallback-hidden">
                 <div class="fallback-badge">Project Preview</div>
-                <div
-                  class="fallback-title"
-                  data-i18n="mis_asset_fallback_title"
-                >
+                <div class="fallback-title" data-i18n="mis_asset_fallback_title">
                   Management Information System (MIS) Aset
                 </div>
                 <div class="fallback-hint" data-i18n="mis_asset_fallback_hint">
@@ -647,10 +569,10 @@
             </div>
             <p class="proj-desc" data-i18n="proj_desc_mis_asset">
               Django-based web application for managing IT asset inventory,
-              asset status, ownership, locations, and organizational
-              relationships in one centralized system. It provides dashboard
-              summaries, multi-attribute asset search, audit trail, QR code
-              identification, and asset memo printing.
+              asset status, ownership, locations, and organizational relationships
+              in one centralized system. It provides dashboard summaries,
+              multi-attribute asset search, audit trail, QR code identification,
+              and asset memo printing.
             </p>
             <div class="proj-stack">
               <span class="stack-tag">Python 3.11</span>
@@ -682,10 +604,7 @@
               />
               <div class="proj-img-fallback fallback-hidden">
                 <div class="fallback-badge">Project Preview</div>
-                <div
-                  class="fallback-title"
-                  data-i18n="job_setup_fallback_title"
-                >
+                <div class="fallback-title" data-i18n="job_setup_fallback_title">
                   Job Setup Verification
                 </div>
                 <div class="fallback-hint" data-i18n="job_setup_fallback_hint">
@@ -741,33 +660,24 @@
               />
               <div class="proj-img-fallback">
                 <div class="fallback-badge">Project Preview</div>
-                <div class="fallback-title">
-                  Stock Monitoring &amp; Delivery Control
-                </div>
-                <div class="fallback-hint" data-i18n="fallback_hint">
-                  Screenshot Segera Hadir
-                </div>
+                <div class="fallback-title">Stock Monitoring &amp; Delivery Control</div>
+                <div class="fallback-hint" data-i18n="fallback_hint">Screenshot Segera Hadir</div>
               </div>
             </div>
             <div class="proj-top">
               <div class="proj-type-badge">Frontend</div>
               <div class="proj-year">2026</div>
             </div>
-            <div class="proj-title" data-i18n="stock_monitoring_title">
-              Stock Monitoring &amp; Delivery Control
-            </div>
-            <div class="proj-subtitle" data-i18n="proj_sub_1">
-              Sistem Kontrol Pabrik &amp; Traceability End-to-End
-            </div>
+            <div class="proj-title" data-i18n="stock_monitoring_title">Stock Monitoring &amp; Delivery Control</div>
+            <div class="proj-subtitle" data-i18n="proj_sub_1">Sistem Kontrol Pabrik &amp; Traceability End-to-End</div>
             <p class="proj-desc" data-i18n="proj_desc_1">
-              Platform kontrol pabrik dan traceability end-to-end untuk PT.
-              Inoac Polytechno Indonesia. Menggantikan spreadsheet dan pencarian
-              ERP yang terfragmentasi dengan SPA berbasis LAN untuk memantau
-              delivery, produksi, inventory, inbound, outbound, serta dokumen
-              BMB/BPB secara real-time bagi PPIC, Warehouse, dan Logistik.
-              Menyediakan Dashboard Plan, Act, dan On Proses berdasarkan line
-              dan tanggal, termasuk Shop-Floor TV Display tanpa login untuk
-              pemantauan shift.
+              Platform kontrol pabrik dan traceability end-to-end untuk PT. Inoac
+              Polytechno Indonesia. Menggantikan spreadsheet dan pencarian ERP
+              yang terfragmentasi dengan SPA berbasis LAN untuk memantau delivery,
+              produksi, inventory, inbound, outbound, serta dokumen BMB/BPB secara
+              real-time bagi PPIC, Warehouse, dan Logistik. Menyediakan Dashboard
+              Plan, Act, dan On Proses berdasarkan line dan tanggal, termasuk
+              Shop-Floor TV Display tanpa login untuk pemantauan shift.
             </p>
             <div class="proj-stack">
               <span class="stack-tag">React 19</span>
@@ -909,6 +819,7 @@
               <span class="stack-tag">Tailwind</span>
               <span class="stack-tag">SUS Testing</span>
             </div>
+
           </div>
 
           <!-- Proyek 4: Queue Management App -->
@@ -958,6 +869,7 @@
               <span class="stack-tag">React.js</span>
               <span class="stack-tag">MySQL</span>
             </div>
+
           </div>
 
           <!-- Proyek 5: MateriKu — Learning Platform -->
@@ -1007,6 +919,7 @@
               <span class="stack-tag">MySQL</span>
               <span class="stack-tag">Tailwind</span>
             </div>
+
           </div>
 
           <!-- Proyek 6: Cloud Hotstar -->
@@ -1056,6 +969,7 @@
               <span class="stack-tag">Framer Motion</span>
               <span class="stack-tag">Tailwind</span>
             </div>
+
           </div>
 
           <!-- Proyek 7: Canela Dessert -->
@@ -1105,6 +1019,7 @@
               <span class="stack-tag">JavaScript</span>
               <span class="stack-tag">GitHub Pages</span>
             </div>
+
           </div>
         </div>
       </div>
@@ -1236,17 +1151,7 @@
         id="cert-modal-prev"
         aria-label="Gambar sebelumnya"
       >
-        <svg
-          viewBox="0 0 24 24"
-          width="22"
-          height="22"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polyline points="15 18 9 12 15 6"></polyline>
         </svg>
       </button>
@@ -1263,17 +1168,7 @@
         id="cert-modal-next"
         aria-label="Gambar berikutnya"
       >
-        <svg
-          viewBox="0 0 24 24"
-          width="22"
-          height="22"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polyline points="9 18 15 12 9 6"></polyline>
         </svg>
       </button>
@@ -1307,9 +1202,9 @@
               <li data-i18n="exp_point_1_1">
                 Mengembangkan frontend enterprise untuk
                 <strong>Stock Monitoring &amp; Delivery Control</strong> dengan
-                React 19, TypeScript, Vite, dan Tailwind CSS, termasuk Dashboard
-                Plan vs Actual vs On Process serta Shop-Floor TV Display untuk
-                kebutuhan PPIC, Warehouse, dan Logistik.
+                React 19, TypeScript, Vite, dan Tailwind CSS, termasuk
+                Dashboard Plan vs Actual vs On Process serta Shop-Floor TV
+                Display untuk kebutuhan PPIC, Warehouse, dan Logistik.
               </li>
               <li data-i18n="exp_point_1_2">
                 Mengembangkan <strong>Job Setup Verification</strong> untuk
@@ -1319,24 +1214,19 @@
                 digital menggunakan PHP dan MySQL.
               </li>
               <li data-i18n="exp_point_1_3">
-                Mengembangkan
-                <strong>Management Information System (MIS) Aset</strong>
+                Mengembangkan <strong>Management Information System (MIS) Aset</strong>
                 untuk mengelola inventaris aset TI, dashboard, pencarian aset,
                 audit trail, QR code, dan pencetakan memo aset menggunakan
                 Python, Django, PostgreSQL, Docker, dan Nginx.
               </li>
               <li data-i18n="exp_point_1_4">
-                Mengembangkan
-                <strong
-                  >MeetSpace – Meeting Room Booking &amp; Pantry System</strong
-                >
+                Mengembangkan <strong>MeetSpace – Meeting Room Booking &amp; Pantry System</strong>
                 multi-plant dengan jadwal berulang, tampilan tablet ruangan,
                 notifikasi OB real-time (SSE), preview ruangan 3D menggunakan
                 Three.js, dan dukungan dwibahasa ID/JP.
               </li>
               <li data-i18n="exp_point_1_5">
-                Mengembangkan
-                <strong>HRD Competency &amp; Training Portal</strong>
+                Mengembangkan <strong>HRD Competency &amp; Training Portal</strong>
                 untuk pelacakan kompetensi karyawan, penilaian multi-peran,
                 impor/ekspor Excel dengan PhpSpreadsheet, serta notifikasi email
                 menggunakan PHPMailer.
