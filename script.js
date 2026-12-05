@@ -1,27 +1,33 @@
 /* ============================================================
-   script.js — Portfolio Rafi Alif Azhar
+   script.js — Apple Liquid Glass & visionOS Portfolio
+   Rafi Alif Azhar
    ============================================================ */
 
 // ─── TRANSLATIONS / I18N ─────────────────────────────────────
 const i18nData = {
   id: {
+    splash_skip: "Skip Intro",
     nav_about: "About",
     nav_projects: "Projects",
     nav_certificates: "Certificates",
     nav_experience: "Experience",
-    nav_testimonials: "Testimoni",
     nav_contact: "Contact",
     nav_cta: "Hire Me",
     hero_available:
-      '<span class="available-dot"></span> Available for full-time roles',
+      '<span class="available-dot" aria-hidden="true"></span><span>Available for Full-Time Opportunities</span>',
     hero_desc:
-      "Full Stack Web Developer berbasis di Karawang, Jawa Barat. Membangun aplikasi yang scalable dan responsif menggunakan Laravel, React.js &amp; Node.js. Bersertifikasi BNSP dan Certiport.",
+      "Saya membangun aplikasi web modern, scalable, dan berorientasi pada solusi bisnis melalui teknologi frontend dan backend.",
     hero_btn_projects:
-      '<span>Lihat Proyek</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>',
+      '<span>Explore My Work</span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>',
     hero_btn_cv:
-      '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg><span>Download CV</span>',
+      '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg><span>Download CV</span>',
     hero_btn_contact:
-      '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg><span>Hubungi Saya</span>',
+      '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg><span>Let\'s Connect</span>',
+    metric_repos: "Repositories",
+    metric_gpa: "GPA / 4.00",
+    metric_projects: "Projects",
+    metric_certified: "Certified",
+    badge_open_work: "Open to Work",
     about_title: 'Tentang <span class="muted">Saya</span>',
     about_p1:
       "Saya adalah <strong>Full Stack Web Developer</strong> yang berorientasi pada detail, dengan dasar yang kuat dalam pengembangan web, desain sistem, dan integrasi API.",
@@ -29,23 +35,32 @@ const i18nData = {
       "Mahir membangun aplikasi scalable menggunakan teknologi modern di sisi frontend maupun backend, dengan pemahaman mendalam tentang GitHub untuk version control dan pengembangan kolaboratif.",
     about_p3:
       "Telah menyelesaikan gelar S1 Teknologi Informasi di <strong>Universitas Muhammadiyah Yogyakarta</strong> dengan IPK 3.85/4.00.",
+    tech_hint: "Pilih kategori untuk eksplorasi",
+    tech_all: "Semua",
+    tech_cat_fe: "Frontend Development",
+    tech_cat_be: "Backend Development",
+    tech_cat_db: "Database",
+    tech_cat_devops: "DevOps & Tools",
+    tech_cat_api: "API & Integration",
+    info_loc_lbl: "Lokasi",
+    info_edu_lbl: "Pendidikan",
+    info_edu_val: "S1 Teknologi Informasi — UMY (2022–2026)",
+    info_gpa_lbl: "IPK",
+    info_eng_lbl: "Bahasa Inggris",
+    info_cert_lbl: "Sertifikasi",
+    info_status_lbl: "Status",
     projects_title: 'Proyek yang <span class="muted">Telah Dibangun</span>',
-    filter_all: "Semua",
+    filter_all: "All Projects",
     filter_fullstack: "Full Stack",
     filter_frontend: "Frontend",
     btn_demo:
-      '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span>Live Demo</span>',
-    link_github: "Lihat di GitHub →",
-    link_github_be: "GitHub Backend →",
-    link_github_fe: "GitHub Frontend →",
+      '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span>Live Demo</span>',
     fallback_hint: "Screenshot Segera Hadir",
     badge_latest: "Terbaru",
-    meetspace_fallback_title:
-      "MeetSpace – Meeting Room Booking &amp; Pantry System",
+    meetspace_fallback_title: "MeetSpace – Meeting Room Booking &amp; Pantry System",
     meetspace_fallback_hint: "Sistem booking ruang meeting &amp; pantry",
     meetspace_title: "MeetSpace – Meeting Room Booking &amp; Pantry System",
-    proj_sub_meetspace:
-      "Booking Ruang Meeting Multi-Plant, Tablet Display &amp; Preview 3D",
+    proj_sub_meetspace: "Booking Ruang Meeting Multi-Plant, Tablet Display &amp; Preview 3D",
     proj_desc_meetspace:
       "Sistem pemesanan ruang meeting dan pantry multi-plant untuk PT. Inoac Polytechno Indonesia: jadwal berulang, tampilan tablet di depan ruangan, notifikasi OB real-time via SSE, preview ruangan 3D dengan Three.js, serta dukungan dwibahasa ID/JP.",
     hrd_comp_fallback_title: "HRD Competency &amp; Training Portal",
@@ -67,8 +82,7 @@ const i18nData = {
     proj_sub_job_setup: "Kontrol &amp; Alur Approval Job Setup",
     proj_desc_job_setup:
       "Sistem web untuk memvalidasi parameter Job Setup Shift 1 dan Shift 2 serta mengelola approval digital berurutan pada mesin HR7.",
-    proj_sub_1:
-      "Sistem Monitoring Produksi, Inventaris &amp; Logistik Real-Time",
+    proj_sub_1: "Sistem Monitoring Produksi, Inventaris &amp; Logistik Real-Time",
     proj_desc_1:
       "Platform kontrol pabrik untuk memantau delivery, produksi, inventory, inbound, outbound, dan dokumen BMB/BPB secara real-time.",
     proj_sub_2: "Website Resmi &amp; Sistem Informasi PPDB Online",
@@ -89,6 +103,8 @@ const i18nData = {
     proj_sub_7: "Brand Landing Page",
     proj_desc_7:
       "Landing page multi-halaman responsif untuk Canela Dessert dengan validasi form JavaScript dan deployment GitHub Pages.",
+    certs_title: 'Sertifikasi <span class="muted">&amp; Pencapaian</span>',
+    exp_title: 'Pengalaman <span class="muted">&amp; Pendidikan</span>',
     exp_role_1: "MIS / IT Staff Intern",
     exp_period_1: "Agu 2026 – Sekarang",
     exp_point_1_1:
@@ -105,43 +121,59 @@ const i18nData = {
     exp_period_freelance: "2026 – Sekarang",
     exp_point_freelance_1:
       "Mengembangkan <strong>Website TKQ An Naurah</strong> dan sistem PPDB online menggunakan React, Vite, Tailwind CSS, Express.js, Node.js, dan MySQL.",
-    certs_title: 'Sertifikasi <span class="muted">&amp; Pencapaian</span>',
-    exp_title: 'Pengalaman <span class="muted">&amp; Pendidikan</span>',
-    testi_label: "Recommendations",
-    testi_title: 'Testimoni <span class="muted">&amp; Rekomendasi</span>',
-    testi_quote_1:
-      '"Rafi menunjukkan dedikasi dan inisiatif tinggi saat magang. Aplikasi manajemen antrean real-time berbasis WebSocket yang ia bangun berjalan responsif, stabil, dan sangat membantu kelancaran loket pelayanan publik kami."',
-    testi_role_1: "Diskominfo Kab. Bantul",
-    testi_quote_2:
-      '"Pengerjaan tugas akhir School Management App untuk MIM Troketon dieksekusi dengan sangat terencana, mulai dari perancangan arsitektur hingga pengujian SUS. Rafi memiliki dasar rekayasa web yang kuat dan kode yang terstruktur rapi."',
-    testi_role_2: "Universitas Muhammadiyah Yogyakarta",
-    testi_quote_3:
-      '"Kami sangat terbantu dengan kehadiran website resmi dan sistem PPDB online TKQ An Naurah. Aplikasinya memudahkan pendaftaran santri baru secara online, mudah diakses orang tua, dan pengelolaan datanya sangat tertata."',
-    testi_role_3: "TKQ An Naurah Islamic School",
-    contact_title: 'Mari <span class="muted">Berkolaborasi</span>',
+    exp_role_3: "Full Stack Web Developer — Tugas Akhir",
+    exp_point_3_1:
+      "Mengembangkan Aplikasi Manajemen Sekolah untuk MIM Troketon, digitalisasi data siswa, jadwal, dan nilai.",
+    exp_point_3_2:
+      "Mengimplementasikan sistem PPDB online, mengurangi beban pendaftaran manual bagi staf sekolah.",
+    exp_point_3_3:
+      "Memvalidasi sistem melalui Black Box Testing dan evaluasi System Usability Scale (SUS).",
+    exp_role_4: "Web Development Intern",
+    exp_point_4_1:
+      "Membangun Aplikasi Manajemen Antrian Pelayanan Publik dengan pembaruan real-time via WebSocket.",
+    exp_point_4_2:
+      "Meningkatkan akurasi data dengan validasi form yang kuat dan arsitektur berbasis fitur yang bersih.",
+    exp_role_5: "Asisten Laboratorium — Implementasi Basis Data",
+    exp_point_5_1:
+      "Membantu mahasiswa dalam sesi praktikum dan menjelaskan konsep-konsep database.",
+    exp_point_5_2:
+      "Mengevaluasi tugas mahasiswa dan menyusun laporan praktikum.",
+    exp_role_6: "S1 Teknologi Informasi",
+    exp_point_6_1: "Spesialisasi di Rekayasa Perangkat Lunak (Web Development).",
+    exp_point_6_2:
+      "Aktif di Himpunan Mahasiswa Informatika (KMTI), IT Specta, dan kepanitiaan orientasi.",
+    contact_title: 'Mari Bangun Sesuatu yang <span class="muted">Bermakna.</span>',
     contact_sub:
       "Saya aktif mencari peluang kerja penuh waktu sebagai Web Developer. Baik Anda punya proyek atau sekadar ingin berkenalan — inbox saya selalu terbuka.",
+    contact_cta:
+      '<span>Start a Conversation</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>',
     footer_text:
       "Dirancang &amp; Dibangun oleh Rafi Alif Azhar &mdash; Karawang, Indonesia &copy; 2026",
+    back_to_top: "Back to Top",
   },
   en: {
+    splash_skip: "Skip Intro",
     nav_about: "About",
     nav_projects: "Projects",
     nav_certificates: "Certificates",
     nav_experience: "Experience",
-    nav_testimonials: "Testimonials",
     nav_contact: "Contact",
     nav_cta: "Hire Me",
     hero_available:
-      '<span class="available-dot"></span> Available for full-time roles',
+      '<span class="available-dot" aria-hidden="true"></span><span>Available for Full-Time Opportunities</span>',
     hero_desc:
-      "Full Stack Web Developer based in Karawang, West Java. Building scalable and responsive web applications using Laravel, React.js &amp; Node.js. BNSP and Certiport Certified.",
+      "I build modern, scalable, and business-oriented web applications across frontend and backend technologies.",
     hero_btn_projects:
-      '<span>View Projects</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>',
+      '<span>Explore My Work</span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>',
     hero_btn_cv:
-      '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg><span>Download CV</span>',
+      '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg><span>Download CV</span>',
     hero_btn_contact:
-      '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg><span>Contact Me</span>',
+      '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg><span>Let\'s Connect</span>',
+    metric_repos: "Repositories",
+    metric_gpa: "GPA / 4.00",
+    metric_projects: "Projects",
+    metric_certified: "Certified",
+    badge_open_work: "Open to Work",
     about_title: 'About <span class="muted">Me</span>',
     about_p1:
       "I am a detail-oriented <strong>Full Stack Web Developer</strong> with a strong foundation in web development, system design, and API integration.",
@@ -149,23 +181,32 @@ const i18nData = {
       "Proficient in engineering scalable applications using modern technologies across both frontend and backend, with a deep understanding of GitHub for version control and collaborative development.",
     about_p3:
       "Graduated with a Bachelor's degree in Information Technology from <strong>Universitas Muhammadiyah Yogyakarta</strong> with a GPA of 3.85 / 4.00.",
+    tech_hint: "Select a category to explore",
+    tech_all: "All",
+    tech_cat_fe: "Frontend Development",
+    tech_cat_be: "Backend Development",
+    tech_cat_db: "Database",
+    tech_cat_devops: "DevOps & Tools",
+    tech_cat_api: "API & Integration",
+    info_loc_lbl: "Location",
+    info_edu_lbl: "Education",
+    info_edu_val: "B.Sc. Information Technology — UMY (2022–2026)",
+    info_gpa_lbl: "GPA",
+    info_eng_lbl: "English",
+    info_cert_lbl: "Certifications",
+    info_status_lbl: "Status",
     projects_title: 'Featured <span class="muted">Projects</span>',
-    filter_all: "All",
+    filter_all: "All Projects",
     filter_fullstack: "Full Stack",
     filter_frontend: "Frontend",
     btn_demo:
-      '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span>Live Demo</span>',
-    link_github: "View on GitHub →",
-    link_github_be: "GitHub Backend →",
-    link_github_fe: "GitHub Frontend →",
+      '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span>Live Demo</span>',
     fallback_hint: "Screenshot Coming Soon",
     badge_latest: "Latest",
-    meetspace_fallback_title:
-      "MeetSpace – Meeting Room Booking &amp; Pantry System",
+    meetspace_fallback_title: "MeetSpace – Meeting Room Booking &amp; Pantry System",
     meetspace_fallback_hint: "Meeting room booking &amp; pantry system",
     meetspace_title: "MeetSpace – Meeting Room Booking &amp; Pantry System",
-    proj_sub_meetspace:
-      "Multi-Plant Room Booking, Tablet Display &amp; 3D Preview",
+    proj_sub_meetspace: "Multi-Plant Room Booking, Tablet Display &amp; 3D Preview",
     proj_desc_meetspace:
       "Multi-plant meeting room booking and pantry ordering system for PT. Inoac Polytechno Indonesia: recurring schedules, tablet room displays, real-time OB notifications via SSE, 3D room preview with Three.js, and ID/JP bilingual support.",
     hrd_comp_fallback_title: "HRD Competency &amp; Training Portal",
@@ -187,28 +228,29 @@ const i18nData = {
     proj_sub_job_setup: "Digital Job Setup Control &amp; Approval Workflow",
     proj_desc_job_setup:
       "Web system for validating Shift 1 and Shift 2 Job Setup parameters and managing sequential digital approval on the HR7 machine.",
-    proj_sub_1:
-      "Real-Time Production, Inventory &amp; Logistics Monitoring System",
+    proj_sub_1: "Real-Time Production, Inventory &amp; Logistics Monitoring System",
     proj_desc_1:
-      "Replaces manual spreadsheet records at PT. Inoac Polytechno Indonesia Plant #2 with an enterprise real-time monitoring platform built with React 19, TypeScript, and Tailwind CSS integrated via REST API. Features Recharts data visualization and Shop-Floor TV Displays to deliver instant Plan vs Actual metrics and accelerate Finish Good inventory reconciliation across divisions (PPIC, Warehouse, Logistics).",
+      "Enterprise factory control platform to monitor delivery, production, inventory, inbound, outbound, and BMB/BPB documents in real time.",
     proj_sub_2: "Official Website &amp; Online PPDB Information System",
     proj_desc_2:
       "Official TKQ An Naurah website with institutional information and an online PPDB system built with React, Express.js, Node.js, and MySQL.",
     proj_sub_3: "Final Project — Universitas Muhammadiyah Yogyakarta",
     proj_desc_3:
-      "Academic administration and student enrollment at MIM Troketon previously suffered from error-prone and slow manual record-keeping. We built a full-stack school management web app using Node.js, React.js, Tailwind CSS, and MySQL featuring online PPDB, grade management, and integrated scheduling. The system proved robust through Black Box Testing and achieved high usability scores on System Usability Scale (SUS) evaluations.",
+      "Full-stack school management web app for online PPDB, scheduling, and grade management validated with Black Box Testing and SUS.",
     proj_sub_4: "Internship — Bantul Regency Dept. of Communications &amp; IT",
     proj_desc_4:
-      "In-person public service counters required zero-latency queue calling displayed instantly on monitors without page refreshes. We developed a real-time queue management system with WebSockets, a Node.js backend, and a feature-based React.js modular interface. The result delivered zero-delay queue updates, boosting counter officer productivity and creating an orderly waiting lounge for visitors.",
+      "Real-time public service queue management app powered by WebSockets, a Node.js backend, and a React.js interface.",
     proj_sub_5: "Full Stack Web Developer",
     proj_desc_5:
-      "Distributing learning materials and collecting homework via messaging apps made archiving and grading cumbersome. We built a centralized LMS platform using Laravel, MySQL, and Tailwind CSS with secure Laravel Breeze authentication and Role-Based Access Control (RBAC) across 3 roles: Admin, Teacher, and Student. The platform unifies classroom interactions, courseware repositories, and assignment deadlines into a single structured portal.",
+      "Centralized Laravel LMS platform with Breeze authentication and role-based access for Admin, Teacher, and Student.",
     proj_sub_6: "Movie Discovery Platform",
     proj_desc_6:
-      "Users often struggle to find personalized movie recommendations due to static and clunky catalogs. We designed a modern movie discovery web app using React.js and Tailwind CSS, enriched with fluid micro-animations via Framer Motion and user authentication via Supabase. The app delivers a fast, responsive, and visually engaging browsing experience from genre exploration to trailer previews.",
+      "React.js movie discovery platform featuring genre search, Supabase authentication, and Framer Motion micro-animations.",
     proj_sub_7: "Brand Landing Page",
     proj_desc_7:
-      "Culinary SME Canela Dessert required a visually compelling multi-page digital presence to strengthen brand identity and facilitate customer inquiries. We developed a responsive multi-page website built with HTML, CSS, and interactive vanilla JavaScript form validation, deployed to GitHub Pages for instant public access. The site elevated brand appeal while providing customers with an accessible online ordering channel.",
+      "Responsive multi-page landing site for Canela Dessert with JavaScript form validation and GitHub Pages deployment.",
+    certs_title: 'Certifications <span class="muted">&amp; Credentials</span>',
+    exp_title: 'Experience <span class="muted">&amp; Education</span>',
     exp_role_1: "MIS / IT Staff Intern",
     exp_period_1: "Aug 2026 – Present",
     exp_point_1_1:
@@ -225,25 +267,35 @@ const i18nData = {
     exp_period_freelance: "2026 – Present",
     exp_point_freelance_1:
       "Developed the <strong>TKQ An Naurah Website</strong> and online PPDB system using React, Vite, Tailwind CSS, Express.js, Node.js, and MySQL.",
-    certs_title: 'Certifications <span class="muted">&amp; Credentials</span>',
-    exp_title: 'Experience <span class="muted">&amp; Education</span>',
-    testi_label: "Recommendations",
-    testi_title:
-      'Testimonials <span class="muted">&amp; Recommendations</span>',
-    testi_quote_1:
-      '"Rafi demonstrated great dedication and initiative during his internship. The real-time queue management system with WebSockets he developed proved responsive, stable, and greatly aided our public service counters."',
-    testi_role_1: "Bantul Regency Dept. of Communications &amp; IT",
-    testi_quote_2:
-      '"The School Management App capstone project for MIM Troketon was executed with excellence from architecture to SUS evaluation. Rafi has a solid foundation in web engineering and clean, organized code."',
-    testi_role_2: "Universitas Muhammadiyah Yogyakarta",
-    testi_quote_3:
-      '"We are extremely grateful for the official website and online PPDB system for TKQ An Naurah. It made new student enrollment seamless, accessible for parents, and keeps records secure and organized."',
-    testi_role_3: "TKQ An Naurah Islamic School",
-    contact_title: 'Let\'s <span class="muted">Collaborate</span>',
+    exp_role_3: "Full Stack Web Developer — Capstone Project",
+    exp_point_3_1:
+      "Developed a School Management App for MIM Troketon, digitizing student records, schedules, and grades.",
+    exp_point_3_2:
+      "Implemented an online PPDB enrollment system, reducing manual registration workload for school staff.",
+    exp_point_3_3:
+      "Validated system reliability via Black Box Testing and System Usability Scale (SUS) evaluations.",
+    exp_role_4: "Web Development Intern",
+    exp_point_4_1:
+      "Built a Public Service Queue Management App with zero-latency real-time updates via WebSockets.",
+    exp_point_4_2:
+      "Improved data accuracy with strict form validation and clean feature-based architecture.",
+    exp_role_5: "Laboratory Assistant — Database Implementation",
+    exp_point_5_1:
+      "Assisted students during lab sessions and explained core relational database concepts.",
+    exp_point_5_2:
+      "Evaluated student assignments and prepared structured lab practicum reports.",
+    exp_role_6: "B.Sc. in Information Technology",
+    exp_point_6_1: "Specialized in Software Engineering (Web Development).",
+    exp_point_6_2:
+      "Active in Informatics Student Association (KMTI), IT Specta, and orientation committees.",
+    contact_title: 'Let\'s Build Something <span class="muted">Meaningful.</span>',
     contact_sub:
       "I am actively seeking full-time opportunities as a Web Developer. Whether you have an open role or just want to connect — my inbox is always open.",
+    contact_cta:
+      '<span>Start a Conversation</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>',
     footer_text:
       "Designed &amp; Built by Rafi Alif Azhar &mdash; Karawang, Indonesia &copy; 2026",
+    back_to_top: "Back to Top",
   },
 };
 
@@ -260,21 +312,67 @@ const phrasesData = {
   ],
 };
 
-let currentLang = localStorage.getItem("portfolio_lang") || "id";
+const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+// ─── SPLASH SCREEN CONTROLLER ────────────────────────────────
+(function initSplash() {
+  const splash = document.getElementById("splash-screen");
+  const skipBtn = document.getElementById("splash-skip");
+  if (!splash) return;
+
+  const alreadySeen = sessionStorage.getItem("portfolio_splash_seen") === "1";
+  if (alreadySeen || reducedMotionQuery.matches) {
+    sessionStorage.setItem("portfolio_splash_seen", "1");
+    document.documentElement.classList.add("splash-dismissed");
+    splash.remove();
+    return;
+  }
+
+  let dismissed = false;
+  let timerId = null;
+
+  function dismissSplash() {
+    if (dismissed) return;
+    dismissed = true;
+    clearTimeout(timerId);
+    sessionStorage.setItem("portfolio_splash_seen", "1");
+    splash.classList.add("is-leaving");
+    setTimeout(() => {
+      document.documentElement.classList.add("splash-dismissed");
+      splash.remove();
+    }, 700);
+  }
+
+  timerId = setTimeout(dismissSplash, 2200);
+
+  if (skipBtn) {
+    skipBtn.addEventListener("click", dismissSplash);
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !dismissed) {
+      dismissSplash();
+    }
+  });
+})();
 
 // ─── TYPED TEXT EFFECT ───────────────────────────────────────
+let currentLang = localStorage.getItem("portfolio_lang") || "id";
 let phrases = phrasesData[currentLang] || phrasesData.id;
 let phraseIndex = 0;
 let charIndex = 0;
 let isDeleting = false;
 let typeTimeout = null;
-
 const typedEl = document.getElementById("typed-text");
 
 function typeNext() {
   if (!typedEl) return;
-  const current = phrases[phraseIndex];
+  if (reducedMotionQuery.matches) {
+    typedEl.textContent = phrases[0];
+    return;
+  }
 
+  const current = phrases[phraseIndex];
   if (!isDeleting) {
     typedEl.textContent = current.slice(0, ++charIndex);
     if (charIndex === current.length) {
@@ -291,8 +389,7 @@ function typeNext() {
       return;
     }
   }
-
-  typeTimeout = setTimeout(typeNext, isDeleting ? 32 : 60);
+  typeTimeout = setTimeout(typeNext, isDeleting ? 30 : 58);
 }
 
 function resetTypedText() {
@@ -304,14 +401,21 @@ function resetTypedText() {
   typeNext();
 }
 
-typeNext();
+// ─── SEGMENTED FILTER THUMB HELPER ───────────────────────────
+const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
+const filterThumb = document.getElementById("filter-thumb");
 
-// ─── LANGUAGE TOGGLER ────────────────────────────────────────
+function positionFilterThumb(activeBtn) {
+  if (!filterThumb || !activeBtn) return;
+  filterThumb.style.width = `${activeBtn.offsetWidth}px`;
+  filterThumb.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+}
+
+// ─── LANGUAGE & THEME TOGGLERS ───────────────────────────────
 function setLanguage(lang) {
   currentLang = lang;
   localStorage.setItem("portfolio_lang", lang);
 
-  // Update toggle button UI
   const langIdEl = document.getElementById("lang-id");
   const langEnEl = document.getElementById("lang-en");
   if (langIdEl && langEnEl) {
@@ -319,10 +423,8 @@ function setLanguage(lang) {
     langEnEl.classList.toggle("active", lang === "en");
   }
 
-  // Update html lang attribute
   document.documentElement.lang = lang;
 
-  // Update all [data-i18n] elements
   const langTable = i18nData[lang] || i18nData.id;
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
@@ -331,8 +433,14 @@ function setLanguage(lang) {
     }
   });
 
-  // Reset typed effect with new language phrases
   resetTypedText();
+
+  // Re-measure pills after translated text changes width
+  requestAnimationFrame(() => {
+    const activeFilter = document.querySelector(".filter-btn.active");
+    positionFilterThumb(activeFilter);
+    updateNavPill();
+  });
 }
 
 const themeToggleBtn = document.getElementById("theme-toggle");
@@ -366,51 +474,191 @@ if (themeToggleBtn) {
 const langToggleBtn = document.getElementById("lang-toggle");
 if (langToggleBtn) {
   langToggleBtn.addEventListener("click", () => {
-    const nextLang = currentLang === "id" ? "en" : "id";
-    setLanguage(nextLang);
+    setLanguage(currentLang === "id" ? "en" : "id");
   });
 }
 
-// Apply the saved language on first render, including the default Indonesian locale.
-setLanguage(currentLang);
+// ─── FLOATING NAVBAR, PILL INDICATOR & MOBILE DRAWER ─────────
+const siteHeader = document.getElementById("site-header");
+const navLinksContainer = document.getElementById("nav-links");
+const navPill = document.getElementById("nav-pill-indicator");
+const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
+const navSections = Array.from(document.querySelectorAll("section[id]"));
+const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+const mobileDrawer = document.getElementById("mobile-drawer");
+const mobileDrawerLinks = Array.from(document.querySelectorAll(".mobile-drawer-links a"));
 
-// ─── SCROLL REVEAL ───────────────────────────────────────────
-const revealObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        entry.target.style.transitionDelay = i * 0.06 + "s";
-        entry.target.classList.add("visible");
-        revealObserver.unobserve(entry.target);
-      }
+let isClickScrolling = false;
+let clickScrollTimeout = null;
+
+function moveNavPillTo(targetEl, isHover = false) {
+  if (!navPill || !navLinksContainer || !targetEl || navLinksContainer.offsetParent === null) {
+    if (navPill) navPill.classList.remove("visible", "is-hovering");
+    return;
+  }
+  navPill.style.width = `${targetEl.offsetWidth}px`;
+  navPill.style.transform = `translateX(${targetEl.offsetLeft}px)`;
+  navPill.classList.add("visible");
+  navPill.classList.toggle("is-hovering", isHover);
+}
+
+function updateNavPill() {
+  const activeLink = navLinks.find((l) => l.classList.contains("active"));
+  moveNavPillTo(activeLink, false);
+}
+
+navLinks.forEach((link) => {
+  link.addEventListener("mouseenter", () => moveNavPillTo(link, true));
+  link.addEventListener("focus", () => moveNavPillTo(link, true));
+});
+
+if (navLinksContainer) {
+  navLinksContainer.addEventListener("mouseleave", updateNavPill);
+  navLinksContainer.addEventListener("focusout", (e) => {
+    if (!navLinksContainer.contains(e.relatedTarget)) {
+      updateNavPill();
+    }
+  });
+}
+
+function setActiveNavId(id) {
+  navLinks.forEach((link) => {
+    link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
+  });
+  mobileDrawerLinks.forEach((link) => {
+    link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
+  });
+  updateNavPill();
+}
+
+function updateActiveNav() {
+  if (siteHeader) {
+    siteHeader.classList.toggle("scrolled", window.scrollY > 40);
+  }
+  if (isClickScrolling) return;
+
+  const scrollY = window.scrollY;
+  const windowHeight = window.innerHeight;
+  const docHeight = document.documentElement.scrollHeight;
+
+  if (windowHeight + scrollY >= docHeight - 80) {
+    setActiveNavId("contact");
+    return;
+  }
+
+  let currentId = "";
+  navSections.forEach((section) => {
+    if (section.id !== "hero" && scrollY >= section.offsetTop - 150) {
+      currentId = section.id;
+    }
+  });
+
+  if (currentId) {
+    setActiveNavId(currentId);
+  } else {
+    navLinks.forEach((l) => l.classList.remove("active"));
+    mobileDrawerLinks.forEach((l) => l.classList.remove("active"));
+    updateNavPill();
+  }
+}
+
+window.addEventListener("scroll", updateActiveNav, { passive: true });
+window.addEventListener("resize", () => {
+  updateNavPill();
+  positionFilterThumb(document.querySelector(".filter-btn.active"));
+});
+
+[...navLinks, ...mobileDrawerLinks].forEach((link) => {
+  link.addEventListener("click", () => {
+    const href = link.getAttribute("href");
+    if (href && href.startsWith("#")) {
+      const targetId = href.slice(1);
+      setActiveNavId(targetId);
+      isClickScrolling = true;
+      clearTimeout(clickScrollTimeout);
+      clickScrollTimeout = setTimeout(() => {
+        isClickScrolling = false;
+        updateActiveNav();
+      }, 700);
+    }
+    if (mobileDrawer && mobileDrawer.classList.contains("open")) {
+      toggleMobileDrawer(false);
+    }
+  });
+});
+
+function toggleMobileDrawer(force) {
+  if (!mobileMenuBtn || !mobileDrawer) return;
+  const next = typeof force === "boolean" ? force : !mobileDrawer.classList.contains("open");
+  mobileDrawer.classList.toggle("open", next);
+  mobileDrawer.setAttribute("aria-hidden", String(!next));
+  mobileMenuBtn.setAttribute("aria-expanded", String(next));
+}
+
+if (mobileMenuBtn) {
+  mobileMenuBtn.addEventListener("click", () => toggleMobileDrawer());
+}
+
+// ─── POINTER PARALLAX & SPOTLIGHT EFFECTS ────────────────────
+const parallaxEl = document.querySelector("[data-parallax]");
+if (parallaxEl && !reducedMotionQuery.matches && window.matchMedia("(pointer: fine)").matches) {
+  window.addEventListener(
+    "pointermove",
+    (e) => {
+      const dx = (e.clientX / window.innerWidth - 0.5) * 14;
+      const dy = (e.clientY / window.innerHeight - 0.5) * 10;
+      parallaxEl.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0)`;
+    },
+    { passive: true },
+  );
+}
+
+document.querySelectorAll("[data-spotlight]").forEach((card) => {
+  card.addEventListener("pointermove", (e) => {
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+    card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+  });
+});
+
+// ─── INTERACTIVE TECH STACK TABS ─────────────────────────────
+const techTabs = Array.from(document.querySelectorAll(".tech-tab"));
+const techGroups = Array.from(document.querySelectorAll(".tech-group"));
+
+techTabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    const cat = tab.dataset.techCat;
+    techTabs.forEach((t) => {
+      const active = t === tab;
+      t.classList.toggle("active", active);
+      t.setAttribute("aria-selected", String(active));
     });
-  },
-  { threshold: 0.1 },
-);
-
-document
-  .querySelectorAll(".reveal")
-  .forEach((el) => revealObserver.observe(el));
-
-// ─── PROJECT FILTER ──────────────────────────────────────────
-document.querySelectorAll(".filter-btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    // Update active button
-    document
-      .querySelectorAll(".filter-btn")
-      .forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-
-    // Show / hide cards
-    const filter = btn.dataset.filter;
-    document.querySelectorAll(".proj-card").forEach((card) => {
-      const match = filter === "all" || card.dataset.type === filter;
-      card.style.display = match ? "flex" : "none";
+    techGroups.forEach((group) => {
+      const show = cat === "all" || group.dataset.group === cat;
+      group.classList.toggle("is-hidden", !show);
     });
   });
 });
 
-// ─── PROJECT IMAGE SLIDER ────────────────────────────────────
+// ─── PROJECT FILTER (MACOS SEGMENTED CONTROL) ────────────────
+filterButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    filterButtons.forEach((b) => {
+      const isActive = b === btn;
+      b.classList.toggle("active", isActive);
+      b.setAttribute("aria-selected", String(isActive));
+    });
+    positionFilterThumb(btn);
+
+    const filter = btn.dataset.filter;
+    document.querySelectorAll(".proj-card").forEach((card) => {
+      const match = filter === "all" || card.dataset.type === filter;
+      card.style.display = match ? "" : "none";
+    });
+  });
+});
+
+// ─── MEETSPACE PROJECT IMAGE SLIDER ──────────────────────────
 document.querySelectorAll("[data-slider]").forEach((slider) => {
   const track = slider.querySelector(".proj-slider-track");
   const slides = Array.from(slider.querySelectorAll(".proj-slider-slide"));
@@ -430,9 +678,7 @@ document.querySelectorAll("[data-slider]").forEach((slider) => {
       dot.classList.toggle("active", isCurrent);
       dot.setAttribute("aria-selected", String(isCurrent));
     });
-    if (counter) {
-      counter.textContent = `${activeIndex + 1} / ${slides.length}`;
-    }
+    if (counter) counter.textContent = `${activeIndex + 1} / ${slides.length}`;
   }
 
   if (prevBtn) {
@@ -441,23 +687,20 @@ document.querySelectorAll("[data-slider]").forEach((slider) => {
       goToSlide(activeIndex - 1);
     });
   }
-
   if (nextBtn) {
     nextBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       goToSlide(activeIndex + 1);
     });
   }
-
   dots.forEach((dot) => {
     dot.addEventListener("click", (e) => {
       e.stopPropagation();
-      const targetIndex = Number(dot.dataset.slide);
-      if (!Number.isNaN(targetIndex)) goToSlide(targetIndex);
+      const idx = Number(dot.dataset.slide);
+      if (!Number.isNaN(idx)) goToSlide(idx);
     });
   });
 
-  // Touch swipe support
   let touchStartX = 0;
   slider.addEventListener(
     "touchstart",
@@ -477,7 +720,6 @@ document.querySelectorAll("[data-slider]").forEach((slider) => {
     { passive: true },
   );
 
-  // Keyboard navigation when slider container is focused
   slider.addEventListener("keydown", (e) => {
     if (e.key === "ArrowLeft") {
       e.preventDefault();
@@ -489,7 +731,7 @@ document.querySelectorAll("[data-slider]").forEach((slider) => {
   });
 });
 
-// ─── CERTIFICATE LIGHTBOX ────────────────────────────────────
+// ─── GLASS LIGHTBOX MODAL ────────────────────────────────────
 const certModal = document.getElementById("cert-modal");
 const certModalImg = document.getElementById("cert-modal-img");
 const certModalClose = document.getElementById("cert-modal-close");
@@ -503,7 +745,7 @@ let modalIndex = 0;
 function loadModalImage(src, alt) {
   if (!src || !certModal || !certModalImg) return;
   certModal.classList.add("loading");
-  certModalImg.alt = alt || "Sertifikat penuh";
+  certModalImg.alt = alt || "Pratinjau gambar penuh";
   certModalImg.style.opacity = "0";
 
   const tempImg = new Image();
@@ -542,11 +784,9 @@ function stepModalGallery(delta) {
 
 function openCertModal(src, alt, gallery = [], startIndex = 0) {
   if (!src || !certModal || !certModalImg) return;
-
   modalGallery = Array.isArray(gallery) && gallery.length > 1 ? gallery : [];
   modalIndex = modalGallery.length > 1 ? startIndex : 0;
   updateModalGalleryControls();
-
   certModal.classList.add("open");
   document.body.style.overflow = "hidden";
   loadModalImage(src, alt);
@@ -554,19 +794,18 @@ function openCertModal(src, alt, gallery = [], startIndex = 0) {
 
 function closeCertModal() {
   if (!certModal) return;
-  certModal.classList.remove("open");
-  certModal.classList.remove("loading");
+  certModal.classList.remove("open", "loading");
   document.body.style.overflow = "";
   modalGallery = [];
   modalIndex = 0;
   updateModalGalleryControls();
 }
 
-// Make all website photos clickable.
-document.querySelectorAll(".cert-clickable, .hero-photo, .proj-img").forEach((img) => {
+document.querySelectorAll(".lightbox-trigger").forEach((img) => {
   img.tabIndex = 0;
   img.setAttribute("role", "button");
   img.setAttribute("aria-label", `Buka foto penuh: ${img.alt || "foto"}`);
+
   const open = () => {
     const src = img.dataset.full || img.currentSrc || img.src;
     const slider = img.closest("[data-slider]");
@@ -582,10 +821,11 @@ document.querySelectorAll(".cert-clickable, .hero-photo, .proj-img").forEach((im
     }
     openCertModal(src, img.alt);
   };
+
   img.addEventListener("click", open);
-  img.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
+  img.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
       open();
     }
   });
@@ -594,7 +834,6 @@ document.querySelectorAll(".cert-clickable, .hero-photo, .proj-img").forEach((im
 if (certModalClose) certModalClose.addEventListener("click", closeCertModal);
 if (certModalPrev) certModalPrev.addEventListener("click", () => stepModalGallery(-1));
 if (certModalNext) certModalNext.addEventListener("click", () => stepModalGallery(1));
-
 if (certModal) {
   certModal.addEventListener("click", (e) => {
     if (e.target === certModal) closeCertModal();
@@ -602,68 +841,32 @@ if (certModal) {
 }
 
 document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && mobileDrawer && mobileDrawer.classList.contains("open")) {
+    toggleMobileDrawer(false);
+  }
   if (!certModal || !certModal.classList.contains("open")) return;
-  if (e.key === "Escape") {
-    closeCertModal();
-  } else if (e.key === "ArrowLeft") {
-    stepModalGallery(-1);
-  } else if (e.key === "ArrowRight") {
-    stepModalGallery(1);
-  }
+  if (e.key === "Escape") closeCertModal();
+  else if (e.key === "ArrowLeft") stepModalGallery(-1);
+  else if (e.key === "ArrowRight") stepModalGallery(1);
 });
 
-// ─── ACTIVE NAV ON SCROLL & CLICK ────────────────────────────
-const navSections = document.querySelectorAll("section[id]");
-const navLinks = document.querySelectorAll(".nav-links a");
-let isClickScrolling = false;
-let clickScrollTimeout = null;
-
-function updateActiveNav() {
-  if (isClickScrolling) return;
-
-  const scrollY = window.scrollY;
-  const windowHeight = window.innerHeight;
-  const docHeight = document.documentElement.scrollHeight;
-
-  // Jika scroll mencapai bagian bawah halaman, pastikan #contact yang aktif
-  if (windowHeight + scrollY >= docHeight - 80) {
-    navLinks.forEach((link) => {
-      link.classList.toggle("active", link.getAttribute("href") === "#contact");
+// ─── SCROLL CHOREOGRAPHY ─────────────────────────────────────
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.style.transitionDelay = `${Math.min(i, 5) * 0.05}s`;
+        entry.target.classList.add("visible");
+        revealObserver.unobserve(entry.target);
+      }
     });
-    return;
-  }
+  },
+  { threshold: 0.08 },
+);
 
-  let currentId = "";
-  navSections.forEach((section) => {
-    if (scrollY >= section.offsetTop - 120) {
-      currentId = section.id;
-    }
-  });
+document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
 
-  navLinks.forEach((link) => {
-    link.classList.toggle(
-      "active",
-      link.getAttribute("href") === "#" + currentId,
-    );
-  });
-}
-
-window.addEventListener("scroll", updateActiveNav, { passive: true });
-
-// Tangani klik navigasi langsung agar menu langsung aktif tanpa salah sorot
-navLinks.forEach((link) => {
-  link.addEventListener("click", () => {
-    const href = link.getAttribute("href");
-    if (href && href.startsWith("#")) {
-      navLinks.forEach((l) => l.classList.remove("active"));
-      link.classList.add("active");
-
-      isClickScrolling = true;
-      clearTimeout(clickScrollTimeout);
-      clickScrollTimeout = setTimeout(() => {
-        isClickScrolling = false;
-        updateActiveNav();
-      }, 700);
-    }
-  });
-});
+// ─── INITIALIZE STATE ────────────────────────────────────────
+setLanguage(currentLang);
+updateActiveNav();
+positionFilterThumb(document.querySelector(".filter-btn.active"));
