@@ -6,6 +6,7 @@
 // ─── TRANSLATIONS / I18N ─────────────────────────────────────
 const i18nData = {
   id: {
+    skip_to_content: "Lewati ke konten utama",
     splash_skip: "Skip Intro",
     nav_about: "About",
     nav_projects: "Projects",
@@ -144,14 +145,16 @@ const i18nData = {
       "Aktif di Himpunan Mahasiswa Informatika (KMTI), IT Specta, dan kepanitiaan orientasi.",
     contact_title: 'Mari Bangun Sesuatu yang <span class="muted">Bermakna.</span>',
     contact_sub:
-      "Saya aktif mencari peluang kerja penuh waktu sebagai Web Developer. Baik Anda punya proyek atau sekadar ingin berkenalan — inbox saya selalu terbuka.",
+      "Saya aktif mencari peluang kerja penuh waktu sebagai Web Developer. Baik Anda punya proyek atau sekadar ingin berkenalan, inbox saya selalu terbuka.",
     contact_cta:
       '<span>Start a Conversation</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>',
     footer_text:
-      "Dirancang &amp; Dibangun oleh Rafi Alif Azhar &mdash; Karawang, Indonesia &copy; 2026",
+      "Dirancang &amp; Dibangun oleh Rafi Alif Azhar &middot; Karawang, Indonesia &copy; 2026",
     back_to_top: "Back to Top",
+    copied_msg: "Tersalin ke clipboard",
   },
   en: {
+    skip_to_content: "Skip to main content",
     splash_skip: "Skip Intro",
     nav_about: "About",
     nav_projects: "Projects",
@@ -290,12 +293,13 @@ const i18nData = {
       "Active in Informatics Student Association (KMTI), IT Specta, and orientation committees.",
     contact_title: 'Let\'s Build Something <span class="muted">Meaningful.</span>',
     contact_sub:
-      "I am actively seeking full-time opportunities as a Web Developer. Whether you have an open role or just want to connect — my inbox is always open.",
+      "I am actively seeking full-time opportunities as a Web Developer. Whether you have an open role or just want to connect, my inbox is always open.",
     contact_cta:
       '<span>Start a Conversation</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>',
     footer_text:
-      "Designed &amp; Built by Rafi Alif Azhar &mdash; Karawang, Indonesia &copy; 2026",
+      "Designed &amp; Built by Rafi Alif Azhar &middot; Karawang, Indonesia &copy; 2026",
     back_to_top: "Back to Top",
+    copied_msg: "Copied to clipboard",
   },
 };
 
@@ -323,7 +327,7 @@ const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
   const alreadySeen = sessionStorage.getItem("portfolio_splash_seen") === "1";
   if (alreadySeen || reducedMotionQuery.matches) {
     sessionStorage.setItem("portfolio_splash_seen", "1");
-    document.documentElement.classList.add("splash-dismissed");
+    document.documentElement.classList.add("splash-dismissed", "hero-ready");
     splash.remove();
     return;
   }
@@ -336,6 +340,7 @@ const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
     dismissed = true;
     clearTimeout(timerId);
     sessionStorage.setItem("portfolio_splash_seen", "1");
+    document.documentElement.classList.add("hero-ready");
     splash.classList.add("is-leaving");
     setTimeout(() => {
       document.documentElement.classList.add("splash-dismissed");
@@ -385,7 +390,11 @@ function typeNext() {
     if (charIndex === 0) {
       isDeleting = false;
       phraseIndex = (phraseIndex + 1) % phrases.length;
-      typeTimeout = setTimeout(typeNext, 400);
+      typedEl.style.opacity = "0";
+      typeTimeout = setTimeout(() => {
+        typedEl.style.opacity = "1";
+        typeNext();
+      }, 280);
       return;
     }
   }
@@ -562,8 +571,35 @@ function updateActiveNav() {
   }
 }
 
-window.addEventListener("scroll", updateActiveNav, { passive: true });
+const timelineEl = document.querySelector(".timeline");
+
+function updateScrollProgress() {
+  const scrollY = window.scrollY;
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
+  document.documentElement.style.setProperty("--scroll-progress", ratio.toFixed(4));
+
+  if (timelineEl) {
+    const rect = timelineEl.getBoundingClientRect();
+    const triggerY = window.innerHeight * 0.65;
+    const progress = Math.min(1, Math.max(0, (triggerY - rect.top) / Math.max(1, rect.height)));
+    timelineEl.style.setProperty("--tl-progress", progress.toFixed(4));
+  }
+}
+
+let scrollRafId = null;
+function onScrollTick() {
+  if (scrollRafId !== null) return;
+  scrollRafId = requestAnimationFrame(() => {
+    scrollRafId = null;
+    updateScrollProgress();
+    updateActiveNav();
+  });
+}
+
+window.addEventListener("scroll", onScrollTick, { passive: true });
 window.addEventListener("resize", () => {
+  updateScrollProgress();
   updateNavPill();
   positionFilterThumb(document.querySelector(".filter-btn.active"));
 });
@@ -599,27 +635,55 @@ if (mobileMenuBtn) {
   mobileMenuBtn.addEventListener("click", () => toggleMobileDrawer());
 }
 
+document.addEventListener("click", (e) => {
+  if (
+    mobileDrawer &&
+    mobileDrawer.classList.contains("open") &&
+    siteHeader &&
+    !siteHeader.contains(e.target)
+  ) {
+    toggleMobileDrawer(false);
+  }
+});
+
 // ─── POINTER PARALLAX & SPOTLIGHT EFFECTS ────────────────────
 const parallaxEl = document.querySelector("[data-parallax]");
+const photoCardEl = document.querySelector(".photo-card");
 if (parallaxEl && !reducedMotionQuery.matches && window.matchMedia("(pointer: fine)").matches) {
+  let pointerRafId = null;
+  let lastClientX = window.innerWidth * 0.5;
+  let lastClientY = window.innerHeight * 0.5;
+
   window.addEventListener(
     "pointermove",
     (e) => {
-      const dx = (e.clientX / window.innerWidth - 0.5) * 14;
-      const dy = (e.clientY / window.innerHeight - 0.5) * 10;
-      parallaxEl.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0)`;
+      lastClientX = e.clientX;
+      lastClientY = e.clientY;
+      if (pointerRafId !== null) return;
+      pointerRafId = requestAnimationFrame(() => {
+        pointerRafId = null;
+        const nx = lastClientX / window.innerWidth - 0.5;
+        const ny = lastClientY / window.innerHeight - 0.5;
+        parallaxEl.style.transform = `translate3d(${(nx * 14).toFixed(2)}px, ${(ny * 10).toFixed(2)}px, 0)`;
+        if (photoCardEl) {
+          photoCardEl.style.setProperty("--px", `${(50 + nx * 45).toFixed(1)}%`);
+          photoCardEl.style.setProperty("--py", `${(50 + ny * 45).toFixed(1)}%`);
+        }
+      });
     },
     { passive: true },
   );
 }
 
-document.querySelectorAll("[data-spotlight]").forEach((card) => {
-  card.addEventListener("pointermove", (e) => {
-    const rect = card.getBoundingClientRect();
-    card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-    card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+if (!reducedMotionQuery.matches) {
+  document.querySelectorAll("[data-spotlight]").forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    });
   });
-});
+}
 
 // ─── INTERACTIVE TECH STACK TABS ─────────────────────────────
 const techTabs = Array.from(document.querySelectorAll(".tech-tab"));
@@ -633,14 +697,23 @@ techTabs.forEach((tab) => {
       t.classList.toggle("active", active);
       t.setAttribute("aria-selected", String(active));
     });
-    techGroups.forEach((group) => {
+    techGroups.forEach((group, idx) => {
       const show = cat === "all" || group.dataset.group === cat;
+      group.classList.remove("is-entering");
       group.classList.toggle("is-hidden", !show);
+      if (show && !reducedMotionQuery.matches) {
+        void group.offsetWidth;
+        group.style.animationDelay = `${Math.min(idx, 4) * 35}ms`;
+        group.classList.add("is-entering");
+      }
     });
   });
 });
 
 // ─── PROJECT FILTER (MACOS SEGMENTED CONTROL) ────────────────
+let filterTimerId = null;
+const projectCards = Array.from(document.querySelectorAll(".proj-card"));
+
 filterButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
     filterButtons.forEach((b) => {
@@ -651,10 +724,35 @@ filterButtons.forEach((btn) => {
     positionFilterThumb(btn);
 
     const filter = btn.dataset.filter;
-    document.querySelectorAll(".proj-card").forEach((card) => {
-      const match = filter === "all" || card.dataset.type === filter;
-      card.style.display = match ? "" : "none";
+    clearTimeout(filterTimerId);
+
+    if (reducedMotionQuery.matches) {
+      projectCards.forEach((card) => {
+        const match = filter === "all" || card.dataset.type === filter;
+        card.style.display = match ? "" : "none";
+      });
+      return;
+    }
+
+    projectCards.forEach((card) => {
+      card.classList.remove("is-entering");
+      if (card.style.display !== "none") {
+        card.classList.add("is-filtering-out");
+      }
     });
+
+    filterTimerId = setTimeout(() => {
+      let visibleIdx = 0;
+      projectCards.forEach((card) => {
+        const match = filter === "all" || card.dataset.type === filter;
+        card.classList.remove("is-filtering-out");
+        card.style.display = match ? "" : "none";
+        if (match) {
+          card.style.animationDelay = `${Math.min(visibleIdx++, 6) * 35}ms`;
+          card.classList.add("is-entering");
+        }
+      });
+    }, 150);
   });
 });
 
@@ -741,24 +839,24 @@ const certModalCounter = document.getElementById("cert-modal-counter");
 
 let modalGallery = [];
 let modalIndex = 0;
+let lastFocusedEl = null;
 
 function loadModalImage(src, alt) {
   if (!src || !certModal || !certModalImg) return;
   certModal.classList.add("loading");
+  certModalImg.classList.add("is-switching");
   certModalImg.alt = alt || "Pratinjau gambar penuh";
-  certModalImg.style.opacity = "0";
 
   const tempImg = new Image();
-  tempImg.onload = () => {
+  const finishLoad = () => {
     certModalImg.src = src;
     certModal.classList.remove("loading");
-    certModalImg.style.opacity = "1";
+    requestAnimationFrame(() => {
+      certModalImg.classList.remove("is-switching");
+    });
   };
-  tempImg.onerror = () => {
-    certModalImg.src = src;
-    certModal.classList.remove("loading");
-    certModalImg.style.opacity = "1";
-  };
+  tempImg.onload = finishLoad;
+  tempImg.onerror = finishLoad;
   tempImg.src = src;
 }
 
@@ -784,21 +882,29 @@ function stepModalGallery(delta) {
 
 function openCertModal(src, alt, gallery = [], startIndex = 0) {
   if (!src || !certModal || !certModalImg) return;
+  lastFocusedEl = document.activeElement;
   modalGallery = Array.isArray(gallery) && gallery.length > 1 ? gallery : [];
   modalIndex = modalGallery.length > 1 ? startIndex : 0;
   updateModalGalleryControls();
   certModal.classList.add("open");
+  certModal.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
   loadModalImage(src, alt);
+  if (certModalClose) certModalClose.focus();
 }
 
 function closeCertModal() {
   if (!certModal) return;
   certModal.classList.remove("open", "loading");
+  certModal.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
   modalGallery = [];
   modalIndex = 0;
   updateModalGalleryControls();
+  if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+    lastFocusedEl.focus();
+    lastFocusedEl = null;
+  }
 }
 
 document.querySelectorAll(".lightbox-trigger").forEach((img) => {
@@ -838,16 +944,93 @@ if (certModal) {
   certModal.addEventListener("click", (e) => {
     if (e.target === certModal) closeCertModal();
   });
+
+  let modalTouchStartX = 0;
+  certModal.addEventListener(
+    "touchstart",
+    (e) => {
+      modalTouchStartX = e.changedTouches[0].clientX;
+    },
+    { passive: true },
+  );
+  certModal.addEventListener(
+    "touchend",
+    (e) => {
+      if (modalGallery.length <= 1) return;
+      const deltaX = e.changedTouches[0].clientX - modalTouchStartX;
+      if (Math.abs(deltaX) > 45) {
+        stepModalGallery(deltaX < 0 ? 1 : -1);
+      }
+    },
+    { passive: true },
+  );
 }
 
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && mobileDrawer && mobileDrawer.classList.contains("open")) {
     toggleMobileDrawer(false);
+    if (mobileMenuBtn) mobileMenuBtn.focus();
   }
   if (!certModal || !certModal.classList.contains("open")) return;
   if (e.key === "Escape") closeCertModal();
   else if (e.key === "ArrowLeft") stepModalGallery(-1);
   else if (e.key === "ArrowRight") stepModalGallery(1);
+  else if (e.key === "Tab") {
+    const focusables = Array.from(
+      certModal.querySelectorAll("button:not(.hidden)"),
+    );
+    if (focusables.length === 0) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+});
+
+// ─── CONTACT COPY-TO-CLIPBOARD ───────────────────────────────
+const copyToast = document.getElementById("copy-toast");
+let toastTimeout = null;
+
+function showCopyToast(text) {
+  if (!copyToast) return;
+  const label = (i18nData[currentLang] && i18nData[currentLang].copied_msg) || "Copied";
+  copyToast.textContent = `${label}: ${text}`;
+  copyToast.classList.add("is-visible");
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => {
+    copyToast.classList.remove("is-visible");
+  }, 2200);
+}
+
+document.querySelectorAll(".contact-copy-btn").forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    const value = btn.dataset.copy;
+    if (!value) return;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(value);
+      } else {
+        const tmp = document.createElement("textarea");
+        tmp.value = value;
+        tmp.style.position = "fixed";
+        tmp.style.opacity = "0";
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand("copy");
+        tmp.remove();
+      }
+      btn.classList.add("is-copied");
+      showCopyToast(value);
+      setTimeout(() => btn.classList.remove("is-copied"), 1800);
+    } catch (_) {
+      showCopyToast(value);
+    }
+  });
 });
 
 // ─── SCROLL CHOREOGRAPHY ─────────────────────────────────────
@@ -868,5 +1051,6 @@ document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el))
 
 // ─── INITIALIZE STATE ────────────────────────────────────────
 setLanguage(currentLang);
+updateScrollProgress();
 updateActiveNav();
 positionFilterThumb(document.querySelector(".filter-btn.active"));

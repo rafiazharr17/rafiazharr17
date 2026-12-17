@@ -69,7 +69,7 @@
           var theme = savedTheme || (prefersDark ? "dark" : "light");
           document.documentElement.dataset.theme = theme;
           if (sessionStorage.getItem("portfolio_splash_seen") === "1") {
-            document.documentElement.classList.add("splash-dismissed");
+            document.documentElement.classList.add("splash-dismissed", "hero-ready");
           }
         } catch (e) {}
       })();
@@ -84,6 +84,7 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <a href="#main-content" class="skip-link" data-i18n="skip_to_content">Skip to main content</a>
     <!-- ─── CINEMATIC SPLASH SCREEN ─────────────────────────────── -->
     <div
       id="splash-screen"
@@ -130,6 +131,7 @@
 
     <!-- ─── FLOATING GLASS NAVBAR ───────────────────────────────── -->
     <header class="site-header" id="site-header">
+      <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
       <nav class="glass-nav" id="glass-nav" aria-label="Navigasi utama">
         <a class="nav-brand" href="#hero" aria-label="Rafi Alif Azhar — Kembali ke atas">
           <img src="photo-mobile.webp" alt="" class="nav-avatar" width="34" height="34" aria-hidden="true" />
@@ -218,7 +220,7 @@
       </div>
     </header>
 
-    <main>
+    <main id="main-content" tabindex="-1">
       <!-- ─── HERO SECTION ──────────────────────────────────────── -->
       <section id="hero" class="hero-section">
         <div class="wrap hero-grid">
@@ -538,7 +540,7 @@
 
           <div class="projects-grid">
             <!-- 1. MeetSpace – Meeting Room Booking & Pantry System (Full Stack, Featured) -->
-            <article class="proj-card proj-card--featured reveal" data-type="fullstack">
+            <article class="proj-card proj-card--featured reveal" data-type="fullstack" data-spotlight>
               <div
                 class="proj-media proj-slider"
                 data-slider
@@ -637,7 +639,7 @@
             </article>
 
             <!-- 2. HRD Competency & Training Portal (Full Stack) -->
-            <article class="proj-card reveal" data-type="fullstack">
+            <article class="proj-card reveal" data-type="fullstack" data-spotlight>
               <div class="proj-media">
                 <img
                   src="images/projects/competency.jpeg"
@@ -687,7 +689,7 @@
             </article>
 
             <!-- 3. Management Information System (MIS) Aset (Full Stack) -->
-            <article class="proj-card reveal" data-type="fullstack">
+            <article class="proj-card reveal" data-type="fullstack" data-spotlight>
               <div class="proj-media">
                 <img
                   src="images/projects/asset-mis.jpeg"
@@ -735,7 +737,7 @@
             </article>
 
             <!-- 4. Job Setup Verification (Full Stack) -->
-            <article class="proj-card reveal" data-type="fullstack">
+            <article class="proj-card reveal" data-type="fullstack" data-spotlight>
               <div class="proj-media">
                 <img
                   src="images/projects/job-setup-verification.jpeg"
@@ -783,7 +785,7 @@
             </article>
 
             <!-- 5. Stock Monitoring & Delivery Control (Frontend) -->
-            <article class="proj-card reveal" data-type="frontend">
+            <article class="proj-card reveal" data-type="frontend" data-spotlight>
               <div class="proj-media">
                 <img
                   src="images/projects/dashboard-logistic-flex.png"
@@ -829,7 +831,7 @@
             </article>
 
             <!-- 6. Website TKQ An Naurah (Full Stack) -->
-            <article class="proj-card reveal" data-type="fullstack">
+            <article class="proj-card reveal" data-type="fullstack" data-spotlight>
               <div class="proj-media">
                 <img
                   src="images/projects/tkq-annaurah.jpeg"
@@ -887,7 +889,7 @@
             </article>
 
             <!-- 7. School Management App (Full Stack) -->
-            <article class="proj-card reveal" data-type="fullstack">
+            <article class="proj-card reveal" data-type="fullstack" data-spotlight>
               <div class="proj-media">
                 <img
                   src="images/projects/school-management.png"
@@ -927,7 +929,7 @@
             </article>
 
             <!-- 8. Queue Management App (Full Stack) -->
-            <article class="proj-card reveal" data-type="fullstack">
+            <article class="proj-card reveal" data-type="fullstack" data-spotlight>
               <div class="proj-media">
                 <img
                   src="images/projects/queue-management.png"
@@ -966,7 +968,7 @@
             </article>
 
             <!-- 9. MateriKu — Learning Platform (Full Stack) -->
-            <article class="proj-card reveal" data-type="fullstack">
+            <article class="proj-card reveal" data-type="fullstack" data-spotlight>
               <div class="proj-media">
                 <img
                   src="images/projects/materiku.png"
@@ -1005,7 +1007,7 @@
             </article>
 
             <!-- 10. Cloud Hotstar (Frontend) -->
-            <article class="proj-card reveal" data-type="frontend">
+            <article class="proj-card reveal" data-type="frontend" data-spotlight>
               <div class="proj-media">
                 <img
                   src="images/projects/cloud-hotstar.png"
@@ -1044,7 +1046,7 @@
             </article>
 
             <!-- 11. Canela Dessert (Frontend) -->
-            <article class="proj-card reveal" data-type="frontend">
+            <article class="proj-card reveal" data-type="frontend" data-spotlight>
               <div class="proj-media">
                 <img
                   src="images/projects/canela-dessert.png"
@@ -1410,7 +1412,7 @@
             </h2>
             <p class="contact-sub" data-i18n="contact_sub">
               Saya aktif mencari peluang kerja penuh waktu sebagai Web Developer.
-              Baik Anda punya proyek atau sekadar ingin berkenalan — inbox saya
+              Baik Anda punya proyek atau sekadar ingin berkenalan, inbox saya
               selalu terbuka.
             </p>
 
@@ -1425,18 +1427,35 @@
             </div>
 
             <div class="contact-cards">
-              <a href="mailto:rafipilo17@gmail.com" class="contact-card" data-spotlight>
-                <span class="contact-card-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="2" y="4" width="20" height="16" rx="2" />
-                    <path d="m2 7 10 7 10-7" />
+              <div class="contact-card contact-card--copyable" data-spotlight>
+                <a href="mailto:rafipilo17@gmail.com" class="contact-card-link">
+                  <span class="contact-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="4" width="20" height="16" rx="2" />
+                      <path d="m2 7 10 7 10-7" />
+                    </svg>
+                  </span>
+                  <span class="contact-card-meta">
+                    <span class="contact-card-lbl">Email</span>
+                    <span class="contact-card-val">rafipilo17@gmail.com</span>
+                  </span>
+                </a>
+                <button
+                  type="button"
+                  class="contact-copy-btn"
+                  data-copy="rafipilo17@gmail.com"
+                  aria-label="Salin alamat email"
+                  title="Salin email"
+                >
+                  <svg class="copy-icon-default" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
                   </svg>
-                </span>
-                <span class="contact-card-meta">
-                  <span class="contact-card-lbl">Email</span>
-                  <span class="contact-card-val">rafipilo17@gmail.com</span>
-                </span>
-              </a>
+                  <svg class="copy-icon-done" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </button>
+              </div>
 
               <a href="https://linkedin.com/in/rafiazharr17" target="_blank" rel="noopener noreferrer" class="contact-card" data-spotlight>
                 <span class="contact-card-icon" aria-hidden="true">
@@ -1464,25 +1483,43 @@
                 </span>
               </a>
 
-              <a href="https://wa.me/6281315887085" target="_blank" rel="noopener noreferrer" class="contact-card" data-spotlight>
-                <span class="contact-card-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+              <div class="contact-card contact-card--copyable" data-spotlight>
+                <a href="https://wa.me/6281315887085" target="_blank" rel="noopener noreferrer" class="contact-card-link">
+                  <span class="contact-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                    </svg>
+                  </span>
+                  <span class="contact-card-meta">
+                    <span class="contact-card-lbl">WhatsApp</span>
+                    <span class="contact-card-val">+62 813-1588-7085</span>
+                  </span>
+                </a>
+                <button
+                  type="button"
+                  class="contact-copy-btn"
+                  data-copy="+62 813-1588-7085"
+                  aria-label="Salin nomor WhatsApp"
+                  title="Salin nomor"
+                >
+                  <svg class="copy-icon-default" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
                   </svg>
-                </span>
-                <span class="contact-card-meta">
-                  <span class="contact-card-lbl">WhatsApp</span>
-                  <span class="contact-card-val">+62 813-1588-7085</span>
-                </span>
-              </a>
+                  <svg class="copy-icon-done" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </button>
+              </div>
             </div>
+            <div class="copy-toast" id="copy-toast" role="status" aria-live="polite"></div>
           </div>
         </div>
       </section>
     </main>
 
     <!-- ─── GLASS LIGHTBOX MODAL ──────────────────────────────── -->
-    <div class="cert-modal" id="cert-modal" role="dialog" aria-modal="true" aria-label="Pratinjau gambar penuh">
+    <div class="cert-modal" id="cert-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Pratinjau gambar penuh">
       <button type="button" class="btn-glass-secondary cert-modal-close" id="cert-modal-close" aria-label="Tutup">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -1527,7 +1564,7 @@
           <div>
             <div class="footer-name">Rafi Alif Azhar</div>
             <div class="footer-tagline" data-i18n="footer_text">
-              Dirancang &amp; Dibangun oleh Rafi Alif Azhar &mdash; Karawang, Indonesia &copy; 2026
+              Dirancang &amp; Dibangun oleh Rafi Alif Azhar &middot; Karawang, Indonesia &copy; 2026
             </div>
           </div>
         </div>
